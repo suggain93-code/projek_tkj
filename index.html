@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Merakit Kabel LAN - Portal TKJ</title>
+  <title>Portal Modul & Lab Praktikum TKJ</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
@@ -21,7 +21,7 @@
   <!-- Header Section -->
   <header class="bg-white border-b border-slate-200/80 sticky top-0 z-50 backdrop-blur-md bg-white/90">
     <div class="max-w-4xl mx-auto px-4 py-4">
-      <div class="flex items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Logo & Title -->
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-full bg-cyan-500 text-yellow-300 flex items-center justify-center shadow-md shadow-cyan-500/20">
@@ -32,11 +32,28 @@
             <h2 class="text-lg md:text-xl font-bold text-cyan-500 leading-tight">Jaringan</h2>
           </div>
         </div>
+
+        <!-- Progres Praktikum -->
+        <div class="flex items-center gap-3 bg-slate-100 px-3.5 py-2 rounded-2xl border border-slate-200/70">
+          <div class="text-right">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Progres Praktikum</div>
+            <div id="progressText" class="text-xs font-bold text-sky-900">0% Selesai</div>
+          </div>
+          <div class="w-24 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-cyan-500 transition-all duration-300 w-0"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Badge Status -->
-      <div class="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>v
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div id="statusBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Mode Interaktif Aktif</span>
+        </div>
+        <button id="resetProgressBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition">
+          Reset Checklist
+        </button>
       </div>
     </div>
   </header>
@@ -45,220 +62,75 @@
 
     <!-- Hero / Banner Section -->
     <section class="relative bg-gradient-to-b from-sky-50 via-cyan-50/40 to-transparent p-6 rounded-3xl border border-sky-100 text-center space-y-4 overflow-hidden">
-      <!-- Background Network Grid Decorative Effect -->
       <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#0284c7_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
 
-      <div class="relative z-10 max-w-2xl mx-auto">
-        <h2 class="text-2xl md:text-3xl font-extrabold text-sky-950 tracking-tight mb-2">
+      <div class="relative z-10 max-w-2xl mx-auto space-y-3">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-sky-950 tracking-tight">
           Portal Modul & Lab Praktikum TKJ
         </h2>
         <p class="text-slate-600 text-sm md:text-base leading-relaxed">
-          Panduan praktikum beberapa materi yang dipelajari siswa TKJ sebagian tentang rakit kabel LAN, instal Windows 10 memakai virtual box, merakit PC, mengganti IP di Linux.
+          Panduan interaktif materi praktikum TKJ: perakitan kabel LAN, perakitan PC, instalasi Windows 10 di VirtualBox, dan konfigurasi IP di Linux.
         </p>
+
+        <!-- Search & Filter Controls -->
+        <div class="pt-2 flex flex-col sm:flex-row gap-2.5 max-w-xl mx-auto">
+          <div class="relative flex-1">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Cari langkah atau perintah (misal: netplan, RJ45, RAM)..."
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500"
+            >
+          </div>
+          <button
+            type="button"
+            id="clearSearchBtn"
+            class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 transition"
+          >
+            Reset Filter
+          </button>
+        </div>
+
+        <!-- Tab Navigasi Modul -->
+        <div id="moduleTabs" class="pt-2 flex flex-wrap justify-center gap-2">
+          <button data-filter="all" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-900 text-white shadow-sm transition">
+            Semua Modul
+          </button>
+          <button data-filter="lan" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-cyan-400 transition">
+            1. Kabel LAN
+          </button>
+          <button data-filter="pc" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-cyan-400 transition">
+            2. Rakit PC
+          </button>
+          <button data-filter="vbox" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-cyan-400 transition">
+            3. Windows 10 (VBox)
+          </button>
+          <button data-filter="linux" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-cyan-400 transition">
+            4. IP Linux
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Main Card Content: Tutorial Kabel LAN -->
-    <article class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm space-y-6">
+    <!-- Wadah Modul Dinamis -->
+    <div id="modulesContainer" class="space-y-6"></div>
 
-      <!-- Title & Intro -->
-      <div>
-        <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">
-          1. Tutorial Perakitan Kabel LAN (Straight T568B)
-        </h2>
-        <p class="text-slate-600 text-sm md:text-base">
-          Panduan crimping kabel UTP dengan konektor RJ45 untuk kebutuhan jaringan lokal (LAN).
-        </p>
-      </div>
-
-      <!-- Alat & Bahan -->
-      <div class="bg-slate-50 p-4 md:p-5 rounded-2xl border border-slate-200/60 space-y-3">
-        <h3 class="font-bold text-slate-800 flex items-center gap-2 text-sm md:text-base">
-          <i data-lucide="wrench" class="w-4 h-4 text-cyan-500"></i> Alat dan Bahan
-        </h3>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
-          <li class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-100">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> Kabel UTP (Cat5e / Cat6)
-          </li>
-          <li class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-100">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> 2 Buah Konektor RJ45
-          </li>
-          <li class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-100">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> Tang Crimping
-          </li>
-          <li class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-100">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> LAN Tester
-          </li>
-        </ul>
-      </div>
-
-      <!-- Langkah Crimping -->
-      <div class="space-y-4">
-        <h3 class="font-bold text-slate-800 flex items-center gap-2 text-sm md:text-base">
-          <i data-lucide="list-ordered" class="w-4 h-4 text-cyan-500"></i> Langkah-Langkah Crimping
-        </h3>
-
-        <ol class="space-y-3 text-sm text-slate-700">
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">1</span>
-            <p class="pt-0.5">Kupas kulit luar kabel UTP sepanjang ±2 cm menggunakan pisau pemotong pada tang crimping.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">2</span>
-            <div class="space-y-2 w-full">
-              <p class="pt-0.5">Pisahkan lilitan kabel dan urutkan warna sesuai standar <b>EIA/TIA 568B</b> (kedua ujung kabel dibuat sama):</p>
-              
-              <!-- Color Sequence Card -->
-              <div class="bg-slate-900 text-slate-100 p-4 rounded-2xl font-mono text-xs md:text-sm space-y-1.5 shadow-inner">
-                <div class="flex items-center gap-2 text-slate-400 border-b border-slate-800 pb-2 mb-2 font-sans font-medium">
-                  <i data-lucide="palette" class="w-4 h-4"></i> Standar Urutan Warna T568B:
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-orange-400 border border-white"></span> 1. Putih Oranye</div>
-                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-orange-600"></span> 2. Oranye</div>
-                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-300 border border-white"></span> 3. Putih Hijau</div>
-                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-600"></span> 4. Biru</div>
-                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-300 border border-white"></span> 5. Putih Biru</div>
-                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-600"></span> 6. Hijau</div>
-                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-200 border border-white"></span> 7. Putih Cokelat</div>
-                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-800"></span> 8. Cokelat</div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">3</span>
-            <p class="pt-0.5">Potong ujung tembaga secara rata hingga panjang tersisa ±1,2 cm.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">4</span>
-            <p class="pt-0.5">Masukkan kabel ke dalam konektor RJ45 (posisi pin kuningan menghadap ke atas) sampai menyentuh ujung dalam konektor.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">5</span>
-            <p class="pt-0.5">Jepit konektor menggunakan tang crimping hingga terdengar bunyi <i>"klik"</i> pengunci.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">6</span>
-            <p class="pt-0.5">Uji kedua ujung kabel memakai <b>LAN Tester</b>. Pastikan lampu indikator nomor 1 sampai 8 menyala secara berurutan.</p>
-          </li>
-        </ol>
-      </div>
-    </article>
-
-    <!-- Additional Material 2: Merakit PC -->
-    <article class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm space-y-6">
-      <div>
-        <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">
-          2. Tutorial Merakit PC (Personal Computer)
-        </h2>
-        <p class="text-slate-600 text-sm md:text-base">
-          Langkah-langkah dasar pemasangan komponen hardware komputer ke dalam casing.
-        </p>
-      </div>
-      <div class="space-y-4 text-sm text-slate-700">
-        <ol class="space-y-3">
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">1</span>
-            <p class="pt-0.5">Pasang Processor (CPU), Heatsink/Fan, dan RAM pada Motherboard di atas meja/alas empuk sebelum dimasukkan ke casing.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">2</span>
-            <p class="pt-0.5">Pasang Power Supply Unit (PSU) ke dalam casing komputer.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">3</span>
-            <p class="pt-0.5">Masukkan dan kencangkan Motherboard yang sudah terisi komponen ke dalam casing menggunakan baut.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">4</span>
-            <p class="pt-0.5">Pasang Harddisk / SSD (Media Penyimpanan) ke slot yang tersedia di casing.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">5</span>
-            <p class="pt-0.5">Hubungkan semua kabel power dari PSU serta kabel panel depan (Power Button, Reset, LED) ke Motherboard dengan benar.</p>
-          </li>
-        </ol>
-      </div>
-    </article>
-
-    <!-- Additional Material 3: Install Windows 10 with VirtualBox -->
-    <article class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm space-y-6">
-      <div>
-        <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">
-          3. Instalasi Windows 10 Memakai Oracle VirtualBox
-        </h2>
-        <p class="text-slate-600 text-sm md:text-base">
-          Panduan membuat mesin virtual dan menginstal sistem operasi Windows 10.
-        </p>
-      </div>
-      <div class="space-y-4 text-sm text-slate-700">
-        <ol class="space-y-3">
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">1</span>
-            <p class="pt-0.5">Buka aplikasi <b>Oracle VM VirtualBox</b>, lalu klik tombol <b>New</b> untuk membuat mesin virtual baru.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">2</span>
-            <p class="pt-0.5">Masukkan nama virtual machine, tentukan folder penyimpanan, pilih tipe <b>Microsoft Windows</b> dan versi <b>Windows 10 (64-bit)</b>.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">3</span>
-            <p class="pt-0.5">Atur alokasi RAM (Memory) minimal 2 GB (2048 MB) atau lebih, lalu buat Virtual Hard Disk baru dengan ukuran disarankan minimal 50 GB.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">4</span>
-            <p class="pt-0.5">Masuk ke menu <b>Settings</b> > <b>Storage</b>, pilih ikon kaset kosong pada bagian Controller: IDE/SATA, lalu masukkan file ISO installer Windows 10.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">5</span>
-            <p class="pt-0.5">Klik <b>Start</b> untuk menyalakan mesin virtual, lalu ikuti instruksi instalasi Windows 10 (pilih bahasa, masukkan serial/skip, partisi disk virtual) hingga selesai.</p>
-          </li>
-        </ol>
-      </div>
-    </article>
-
-    <!-- Additional Material 4: Mengganti IP di Linux -->
-    <article class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm space-y-6">
-      <div>
-        <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">
-          4. Cara Mengganti IP Address di Linux
-        </h2>
-        <p class="text-slate-600 text-sm md:text-base">
-          Panduan konfigurasi IP Address statis pada sistem operasi Linux (Ubuntu/Debian server).
-        </p>
-      </div>
-      <div class="space-y-4 text-sm text-slate-700">
-        <ol class="space-y-3">
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">1</span>
-            <p class="pt-0.5">Buka terminal Linux, lalu cek nama interface jaringan yang aktif menggunakan perintah: <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">ip a</code> atau <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">ifconfig</code>.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">2</span>
-            <p class="pt-0.5">Untuk Ubuntu/Debian modern (Netplan), buka file konfigurasi network dengan teks editor nano: <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">sudo nano /etc/netplan/01-netcfg.yaml</code> (nama file bisa berbeda).</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">3</span>
-            <p class="pt-0.5">Ubah konfigurasi DHCP menjadi statis dan masukkan alamat IP, Gateway, serta DNS sesuai kebutuhan jaringan Anda.</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">4</span>
-            <p class="pt-0.5">Simpan file konfigurasi (tekan <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">Ctrl+O</code>, lalu <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">Enter</code>, dan keluar dengan <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">Ctrl+X</code>).</p>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">5</span>
-            <p class="pt-0.5">Terapkan perubahan konfigurasi dengan perintah: <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">sudo netplan apply</code>.</p>
-          </li>
-        </ol>
-      </div>
-    </article>
+    <!-- Pesan Jika Hasil Pencarian Kosong -->
+    <div id="emptySearchState" class="hidden bg-white rounded-3xl p-8 border border-slate-200 text-center space-y-2">
+      <p class="font-bold text-slate-800">Modul atau langkah tidak ditemukan</p>
+      <p class="text-sm text-slate-500">Coba kata kunci lain atau pilih "Semua Modul".</p>
+    </div>
 
     <!-- Section Komentar Supabase -->
     <section class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm space-y-6">
-      <div class="flex items-center gap-2 text-slate-900 border-b border-slate-100 pb-3">
-        <i data-lucide="message-square" class="w-5 h-5 text-cyan-500"></i>
-        <h3 class="text-lg font-bold">Diskusi & Komentar Siswa</h3>
+      <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2 text-slate-900">
+          <i data-lucide="message-square" class="w-5 h-5 text-cyan-500"></i>
+          <h3 class="text-lg font-bold">Diskusi & Komentar Siswa</h3>
+        </div>
+        <button id="refreshKomentarBtn" type="button" class="text-xs font-semibold text-cyan-600 hover:text-cyan-700 transition">
+          Muat Ulang
+        </button>
       </div>
 
       <!-- Form Input Komentar -->
@@ -273,9 +145,9 @@
           <textarea id="pesan" rows="3" placeholder="Tulis pertanyaan atau catatan praktikum di sini..." required
             class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 text-sm transition"></textarea>
         </div>
-        <div class="flex items-center justify-between">
-          <button type="submit" 
-            class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white font-semibold text-sm shadow-md shadow-cyan-500/20 transition flex items-center gap-2">
+        <div class="flex items-center justify-between gap-3">
+          <button type="submit" id="submitKomentarBtn"
+            class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-600 disabled:opacity-50 text-white font-semibold text-sm shadow-md shadow-cyan-500/20 transition flex items-center gap-2">
             <i data-lucide="send" class="w-4 h-4"></i> Kirim Komentar
           </button>
           <span id="status" class="text-xs font-semibold text-slate-500"></span>
@@ -285,7 +157,7 @@
       <!-- Daftar Komentar -->
       <div class="space-y-3 pt-2">
         <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Daftar Komentar Masuk:</h4>
-        <ul id="daftarKomentar" class="space-y-2">
+        <ul id="daftarKomentar" class="space-y-2.5">
           <li class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-slate-500 text-sm animate-pulse">
             Memuat komentar...
           </li>
@@ -303,26 +175,343 @@
   <!-- Supabase Library & Script -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
+    const MODULES_DATA = [
+      {
+        id: 'lan',
+        title: '1. Tutorial Perakitan Kabel LAN (Straight T568B)',
+        description: 'Panduan crimping kabel UTP dengan konektor RJ45 untuk kebutuhan jaringan lokal (LAN).',
+        tools: ['Kabel UTP (Cat5e / Cat6)', '2 Buah Konektor RJ45', 'Tang Crimping', 'LAN Tester'],
+        showT568B: true,
+        steps: [
+          'Kupas kulit luar kabel UTP sepanjang ±2 cm menggunakan pisau pemotong pada tang crimping.',
+          'Pisahkan lilitan kabel dan urutkan warna sesuai standar EIA/TIA 568B (kedua ujung kabel dibuat sama).',
+          'Potong ujung tembaga secara rata hingga panjang tersisa ±1,2 cm.',
+          'Masukkan kabel ke dalam konektor RJ45 (posisi pin kuningan menghadap ke atas) sampai menyentuh ujung dalam konektor.',
+          'Jepit konektor menggunakan tang crimping hingga terdengar bunyi "klik" pengunci.',
+          'Uji kedua ujung kabel memakai LAN Tester. Pastikan lampu indikator nomor 1 sampai 8 menyala secara berurutan.'
+        ]
+      },
+      {
+        id: 'pc',
+        title: '2. Tutorial Merakit PC (Personal Computer)',
+        description: 'Langkah-langkah dasar pemasangan komponen hardware komputer ke dalam casing.',
+        tools: ['Processor (CPU) & Heatsink', 'RAM & Motherboard', 'Power Supply (PSU) & Casing', 'Storage (SSD / HDD) & Obeng'],
+        showT568B: false,
+        steps: [
+          'Pasang Processor (CPU), Heatsink/Fan, dan RAM pada Motherboard di atas meja/alas empuk sebelum dimasukkan ke casing.',
+          'Pasang Power Supply Unit (PSU) ke dalam casing komputer.',
+          'Masukkan dan kencangkan Motherboard yang sudah terisi komponen ke dalam casing menggunakan baut.',
+          'Pasang Harddisk / SSD (Media Penyimpanan) ke slot yang tersedia di casing.',
+          'Hubungkan semua kabel power dari PSU serta kabel panel depan (Power Button, Reset, LED) ke Motherboard dengan benar.'
+        ]
+      },
+      {
+        id: 'vbox',
+        title: '3. Instalasi Windows 10 Memakai Oracle VirtualBox',
+        description: 'Panduan membuat mesin virtual dan menginstal sistem operasi Windows 10.',
+        tools: ['Oracle VM VirtualBox', 'File ISO Windows 10', 'RAM Host minimal 4–8 GB', 'Ruang Penyimpanan kosong ≥ 50 GB'],
+        showT568B: false,
+        steps: [
+          'Buka aplikasi Oracle VM VirtualBox, lalu klik tombol New untuk membuat mesin virtual baru.',
+          'Masukkan nama virtual machine, tentukan folder penyimpanan, pilih tipe Microsoft Windows dan versi Windows 10 (64-bit).',
+          'Atur alokasi RAM (Memory) minimal 2 GB (2048 MB) atau lebih, lalu buat Virtual Hard Disk baru dengan ukuran disarankan minimal 50 GB.',
+          'Masuk ke menu Settings > Storage, pilih ikon kaset kosong pada bagian Controller: IDE/SATA, lalu masukkan file ISO installer Windows 10.',
+          'Klik Start untuk menyalakan mesin virtual, lalu ikuti instruksi instalasi Windows 10 (pilih bahasa, masukkan serial/skip, partisi disk virtual) hingga selesai.'
+        ]
+      },
+      {
+        id: 'linux',
+        title: '4. Cara Mengganti IP Address di Linux',
+        description: 'Panduan konfigurasi IP Address statis pada sistem operasi Linux (Ubuntu/Debian server).',
+        tools: ['Terminal Linux / SSH', 'Akses sudo / root', 'Editor teks nano', 'Informasi IP, Subnet, Gateway & DNS'],
+        showT568B: false,
+        steps: [
+          'Buka terminal Linux, lalu cek nama interface jaringan yang aktif menggunakan perintah: ip a atau ifconfig.',
+          'Untuk Ubuntu/Debian modern (Netplan), buka file konfigurasi network dengan teks editor nano: sudo nano /etc/netplan/01-netcfg.yaml (nama file bisa berbeda).',
+          'Ubah konfigurasi DHCP menjadi statis dan masukkan alamat IP, Gateway, serta DNS sesuai kebutuhan jaringan Anda.',
+          'Simpan file konfigurasi (tekan Ctrl+O, lalu Enter, dan keluar dengan Ctrl+X).',
+          'Terapkan perubahan konfigurasi dengan perintah: sudo netplan apply.'
+        ]
+      }
+    ];
 
-    // Supabase Setup
-    const supabaseUrl = 'zizdwfyfngjnciuvtbjx';
+    const T568B_COLORS = [
+      { label: '1. Putih Oranye', dotClass: 'bg-orange-400 border border-white' },
+      { label: '2. Oranye', dotClass: 'bg-orange-600' },
+      { label: '3. Putih Hijau', dotClass: 'bg-emerald-300 border border-white' },
+      { label: '4. Biru', dotClass: 'bg-blue-600' },
+      { label: '5. Putih Biru', dotClass: 'bg-blue-300 border border-white' },
+      { label: '6. Hijau', dotClass: 'bg-emerald-600' },
+      { label: '7. Putih Cokelat', dotClass: 'bg-amber-200 border border-white' },
+      { label: '8. Cokelat', dotClass: 'bg-amber-800' }
+    ];
+
+    const STORAGE_KEY = 'tkj_praktikum_checklist_v1';
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let completedSteps = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text ?? '';
+      return div.innerHTML;
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedSteps]));
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const totalSteps = MODULES_DATA.reduce((sum, mod) => sum + mod.steps.length, 0);
+      const validIds = new Set();
+      MODULES_DATA.forEach(mod => mod.steps.forEach((_, idx) => validIds.add(`${mod.id}-${idx}`)));
+      completedSteps = new Set([...completedSteps].filter(id => validIds.has(id)));
+
+      const doneCount = completedSteps.size;
+      const pct = totalSteps > 0 ? Math.round((doneCount / totalSteps) * 100) : 0;
+
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${pct}% Selesai (${doneCount}/${totalSteps})`;
+    }
+
+    function renderModules() {
+      const container = document.getElementById('modulesContainer');
+      const emptyState = document.getElementById('emptySearchState');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = MODULES_DATA.filter(mod => {
+        const matchesTab = activeFilter === 'all' || mod.id === activeFilter;
+        if (!matchesTab) return false;
+        if (!q) return true;
+
+        const inTitle = mod.title.toLowerCase().includes(q);
+        const inDesc = mod.description.toLowerCase().includes(q);
+        const inTools = mod.tools.some(t => t.toLowerCase().includes(q));
+        const inSteps = mod.steps.some(s => s.toLowerCase().includes(q));
+        return inTitle || inDesc || inTools || inSteps;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered.map(mod => {
+        const modDone = mod.steps.filter((_, idx) => completedSteps.has(`${mod.id}-${idx}`)).length;
+
+        const toolsHtml = mod.tools.map(tool => `
+          <li class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-100">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+            <span>${escapeHtml(tool)}</span>
+          </li>
+        `).join('');
+
+        const colorGridHtml = mod.showT568B ? `
+          <div class="bg-slate-900 text-slate-100 p-4 rounded-2xl font-mono text-xs md:text-sm space-y-1.5 shadow-inner mt-2">
+            <div class="flex items-center gap-2 text-slate-400 border-b border-slate-800 pb-2 mb-2 font-sans font-medium">
+              <i data-lucide="palette" class="w-4 h-4"></i> Standar Urutan Warna T568B:
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              ${T568B_COLORS.map(c => `
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full ${c.dotClass}"></span>
+                  <span>${escapeHtml(c.label)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        const stepsHtml = mod.steps.map((stepText, idx) => {
+          const stepKey = `${mod.id}-${idx}`;
+          const isChecked = completedSteps.has(stepKey);
+          const extraBlock = (mod.showT568B && idx === 1) ? colorGridHtml : '';
+
+          return `
+            <li class="flex gap-3 items-start p-2.5 rounded-2xl hover:bg-slate-50 transition">
+              <input
+                type="checkbox"
+                id="step-${stepKey}"
+                data-step-key="${stepKey}"
+                ${isChecked ? 'checked' : ''}
+                class="step-checkbox mt-1 w-4 h-4 rounded accent-cyan-600 cursor-pointer shrink-0"
+              >
+              <div class="flex-1 space-y-1">
+                <label for="step-${stepKey}" class="cursor-pointer flex items-start gap-2.5">
+                  <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">${idx + 1}</span>
+                  <span class="pt-0.5 ${isChecked ? 'line-through text-slate-400' : 'text-slate-700'}">${escapeHtml(stepText)}</span>
+                </label>
+                ${extraBlock}
+              </div>
+            </li>
+          `;
+        }).join('');
+
+        return `
+          <article class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-1">${escapeHtml(mod.title)}</h2>
+                <p class="text-slate-600 text-sm md:text-base">${escapeHtml(mod.description)}</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-sky-50 border border-sky-100 text-sky-900 text-xs font-bold">
+                ${modDone}/${mod.steps.length} langkah
+              </span>
+            </div>
+
+            <div class="bg-slate-50 p-4 md:p-5 rounded-2xl border border-slate-200/60 space-y-3">
+              <h3 class="font-bold text-slate-800 flex items-center gap-2 text-sm md:text-base">
+                <i data-lucide="wrench" class="w-4 h-4 text-cyan-500"></i> Alat dan Bahan
+              </h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                ${toolsHtml}
+              </ul>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="font-bold text-slate-800 flex items-center gap-2 text-sm md:text-base">
+                <i data-lucide="list-ordered" class="w-4 h-4 text-cyan-500"></i> Langkah-Langkah Praktikum
+              </h3>
+              <ol class="space-y-1.5 text-sm">
+                ${stepsHtml}
+              </ol>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+      updateProgressUI();
+    }
+
+    // Event Listeners Modul, Filter & Pencarian
+    document.getElementById('modulesContainer').addEventListener('change', (e) => {
+      if (e.target.classList.contains('step-checkbox')) {
+        const key = e.target.getAttribute('data-step-key');
+        if (e.target.checked) {
+          completedSteps.add(key);
+        } else {
+          completedSteps.delete(key);
+        }
+        saveProgress();
+        renderModules();
+      }
+    });
+
+    document.getElementById('moduleTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+
+      activeFilter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const isActive = b.getAttribute('data-filter') === activeFilter;
+        b.className = isActive
+          ? 'tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-900 text-white shadow-sm transition'
+          : 'tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-cyan-400 transition';
+      });
+      renderModules();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderModules();
+    });
+
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      searchQuery = '';
+      activeFilter = 'all';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const isAll = b.getAttribute('data-filter') === 'all';
+        b.className = isAll
+          ? 'tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-900 text-white shadow-sm transition'
+          : 'tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-cyan-400 transition';
+      });
+      renderModules();
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      completedSteps.clear();
+      saveProgress();
+      renderModules();
+    });
+
+    // Supabase Setup (gunakan URL penuh proyek Supabase Anda)
+    const supabaseUrl = 'https://zizdwfyfngjnciuvtbjx.supabase.co';
     const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InppemR3ZnlmbmdqbmNpdXZ0Ymp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDQxNDYsImV4cCI6MjExMTc4MDE0Nn0.s650YpzCaz2qMOiPZ4BXMfPiJuxn78elv4pGIuFsku8';
-    const db = supabase.createClient(supabaseUrl, supabaseKey);
+    const db = window.supabase.createClient(supabaseUrl, supabaseKey);
 
     async function muatKomentar() {
       const daftarEl = document.getElementById('daftarKomentar');
+      const statusEl = document.getElementById('status');
       const { data, error } = await db.from('komentar').select('*').order('id', { ascending: false });
 
-      if (error) { 
-        daftarEl.innerHTML = `<li class="p-3 rounded-xl bg-rose-50 text-rose-600 text-sm">Error: ${error.message}</li>`; 
-        return; 
-      }
-      if (!data || data.length === 0) { 
-        daftarEl.innerHTML = `<li class="p-3 rounded-xl bg-slate-50 text-slate-400 text-sm italic">Belum ada komentar.</li>`; 
-        return; 
+      if (error) {
+        daftarEl.innerHTML = `<li class="p-3 rounded-xl bg-rose-50 text-rose-600 text-sm">Error: ${escapeHtml(error.message)}</li>`;
+        statusEl.textContent = 'Gagal memuat komentar';
+        return;
       }
 
-      daftarEl.innerHTML = '';
-      data.forEach(item => {
+      if (!data || data.length === 0) {
+        daftarEl.innerHTML = `<li class="p-3 rounded-xl bg-slate-50 text-slate-400 text-sm italic">Belum ada komentar.</li>`;
+        statusEl.textContent = '';
+        return;
+      }
+
+      daftarEl.innerHTML = data.map(item => {
+        const waktu = item.created_at
+          ? new Date(item.created_at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+          : '';
+        return `
+          <li class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-800 text-sm">${escapeHtml(item.nama)}</span>
+              ${waktu ? `<span class="text-[11px] text-slate-400">${escapeHtml(waktu)}</span>` : ''}
+            </div>
+            <p class="text-sm text-slate-600 whitespace-pre-line">${escapeHtml(item.pesan)}</p>
+          </li>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('formKomentar').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const namaInput = document.getElementById('nama');
+      const pesanInput = document.getElementById('pesan');
+      const statusEl = document.getElementById('status');
+      const submitBtn = document.getElementById('submitKomentarBtn');
+
+      const nama = namaInput.value.trim();
+      const pesan = pesanInput.value.trim();
+      if (!nama || !pesan) return;
+
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Mengirim...';
+
+      const { error } = await db.from('komentar').insert([{ nama, pesan }]);
+
+      submitBtn.disabled = false;
+
+      if (error) {
+        statusEl.textContent = `Gagal mengirim: ${error.message}`;
+        return;
+      }
+
+      namaInput.value = '';
+      pesanInput.value = '';
+      statusEl.textContent = 'Komentar terkirim!';
+      await muatKomentar();
+    });
+
+    document.getElementById('refreshKomentarBtn').addEventListener('click', muatKomentar);
+
+    // Inisialisasi awal
+    renderModules();
+    muatKomentar();
+  </script>
+</body>
+</html>
