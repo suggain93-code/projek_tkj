@@ -49,7 +49,7 @@
       <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
         <div id="statusBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="realtimeStatusText">Mode Lab Dinamis Aktif</span>
+          <span>Mode Interaktif Aktif</span>
         </div>
         <button id="resetProgressBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition">
           Reset Checklist
@@ -69,7 +69,7 @@
           Portal Modul & Lab Praktikum TKJ
         </h2>
         <p class="text-slate-600 text-sm md:text-base leading-relaxed">
-          Panduan interaktif materi praktikum TKJ: perakitan kabel LAN, perakitan PC, instalasi Windows 10 di VirtualBox, konfigurasi IP di Linux, dan generator Netplan/subnet.
+          Panduan interaktif materi praktikum TKJ: perakitan kabel LAN, perakitan PC, instalasi Windows 10 di VirtualBox, dan konfigurasi IP di Linux.
         </p>
 
         <!-- Search & Filter Controls -->
@@ -108,9 +108,6 @@
           <button data-filter="linux" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-cyan-400 transition">
             4. IP Linux
           </button>
-          <button data-filter="lab" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-50 text-cyan-800 border border-cyan-200 hover:border-cyan-400 transition">
-            Lab Simulator IP
-          </button>
         </div>
       </div>
     </section>
@@ -118,48 +115,115 @@
     <!-- Wadah Modul Dinamis -->
     <div id="modulesContainer" class="space-y-6"></div>
 
-    <!-- Simulator Interaktif IP & Netplan Linux -->
-    <section id="labSimulatorSection" class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+    <!-- Pesan Jika Hasil Pencarian Kosong -->
+    <div id="emptySearchState" class="hidden bg-white rounded-3xl p-8 border border-slate-200 text-center space-y-2">
+      <p class="font-bold text-slate-800">Modul atau langkah tidak ditemukan</p>
+      <p class="text-sm text-slate-500">Coba kata kunci lain atau pilih "Semua Modul".</p>
+    </div>
+
+    <!-- Section Komentar Supabase -->
+    <section class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm space-y-6">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div class="flex items-center gap-2 text-slate-900">
-          <i data-lucide="terminal" class="w-5 h-5 text-cyan-500"></i>
-          <h3 class="text-lg font-bold">Lab Dinamis: Kalkulator Subnet & Generator Netplan</h3>
+          <i data-lucide="message-square" class="w-5 h-5 text-cyan-500"></i>
+          <h3 class="text-lg font-bold">Diskusi & Komentar Siswa</h3>
         </div>
-        <span class="text-xs font-semibold text-cyan-700 bg-cyan-50 px-3 py-1 rounded-full border border-cyan-100">
-          Otomatis Terhitung
-        </span>
+        <button id="refreshKomentarBtn" type="button" class="text-xs font-semibold text-cyan-600 hover:text-cyan-700 transition">
+          Muat Ulang
+        </button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+      <!-- Form Input Komentar -->
+      <form id="formKomentar" class="space-y-4">
         <div>
-          <label for="ifaceInput" class="block text-xs font-bold text-slate-600 uppercase mb-1">Interface</label>
-          <input id="ifaceInput" type="text" value="eth0" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-sm">
+          <label for="nama" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nama Siswa</label>
+          <input type="text" id="nama" placeholder="Masukkan nama kamu..." required
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 text-sm transition">
         </div>
         <div>
-          <label for="ipInput" class="block text-xs font-bold text-slate-600 uppercase mb-1">IP Address</label>
-          <input id="ipInput" type="text" value="192.168.10.10" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-sm">
+          <label for="pesan" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Pertanyaan / Catatan</label>
+          <textarea id="pesan" rows="3" placeholder="Tulis pertanyaan atau catatan praktikum di sini..." required
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 text-sm transition"></textarea>
         </div>
-        <div>
-          <label for="cidrSelect" class="block text-xs font-bold text-slate-600 uppercase mb-1">Prefix (CIDR)</label>
-          <select id="cidrSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-sm bg-white">
-            <option value="24" selected>/24 (255.255.255.0)</option>
-            <option value="25">/25 (255.255.255.128)</option>
-            <option value="26">/26 (255.255.255.192)</option>
-            <option value="27">/27 (255.255.255.224)</option>
-            <option value="28">/28 (255.255.255.240)</option>
-            <option value="29">/29 (255.255.255.248)</option>
-            <option value="30">/30 (255.255.255.252)</option>
-          </select>
+        <div class="flex items-center justify-between gap-3">
+          <button type="submit" id="submitKomentarBtn"
+            class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-600 disabled:opacity-50 text-white font-semibold text-sm shadow-md shadow-cyan-500/20 transition flex items-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i> Kirim Komentar
+          </button>
+          <span id="status" class="text-xs font-semibold text-slate-500"></span>
         </div>
-        <div>
-          <label for="gatewayInput" class="block text-xs font-bold text-slate-600 uppercase mb-1">Gateway</label>
-          <input id="gatewayInput" type="text" value="192.168.10.1" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-sm">
-        </div>
-      </div>
+      </form>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
-          <div class="text-slate-500 font-semibold">Network ID</div>
-          <div id="netIdOut" class="font-mono font-bold text-slate-900 text-sm mt-0.5">-</div>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-2
+      <!-- Daftar Komentar -->
+      <div class="space-y-3 pt-2">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Daftar Komentar Masuk:</h4>
+        <ul id="daftarKomentar" class="space-y-2.5">
+          <li class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-slate-500 text-sm animate-pulse">
+            Memuat komentar...
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-4xl mx-auto px-4 mt-8 text-center text-xs text-slate-400">
+    <p>&copy; 2026 Modul Praktik TKJ • Portal Pembelajaran Jaringan</p>
+  </footer>
+
+  <!-- Supabase Library & Script -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const MODULES_DATA = [
+      {
+        id: 'lan',
+        title: '1. Tutorial Perakitan Kabel LAN (Straight T568B)',
+        description: 'Panduan crimping kabel UTP dengan konektor RJ45 untuk kebutuhan jaringan lokal (LAN).',
+        tools: ['Kabel UTP (Cat5e / Cat6)', '2 Buah Konektor RJ45', 'Tang Crimping', 'LAN Tester'],
+        showT568B: true,
+        steps: [
+          'Kupas kulit luar kabel UTP sepanjang ±2 cm menggunakan pisau pemotong pada tang crimping.',
+          'Pisahkan lilitan kabel dan urutkan warna sesuai standar EIA/TIA 568B (kedua ujung kabel dibuat sama).',
+          'Potong ujung tembaga secara rata hingga panjang tersisa ±1,2 cm.',
+          'Masukkan kabel ke dalam konektor RJ45 (posisi pin kuningan menghadap ke atas) sampai menyentuh ujung dalam konektor.',
+          'Jepit konektor menggunakan tang crimping hingga terdengar bunyi "klik" pengunci.',
+          'Uji kedua ujung kabel memakai LAN Tester. Pastikan lampu indikator nomor 1 sampai 8 menyala secara berurutan.'
+        ]
+      },
+      {
+        id: 'pc',
+        title: '2. Tutorial Merakit PC (Personal Computer)',
+        description: 'Langkah-langkah dasar pemasangan komponen hardware komputer ke dalam casing.',
+        tools: ['Processor (CPU) & Heatsink', 'RAM & Motherboard', 'Power Supply (PSU) & Casing', 'Storage (SSD / HDD) & Obeng'],
+        showT568B: false,
+        steps: [
+          'Pasang Processor (CPU), Heatsink/Fan, dan RAM pada Motherboard di atas meja/alas empuk sebelum dimasukkan ke casing.',
+          'Pasang Power Supply Unit (PSU) ke dalam casing komputer.',
+          'Masukkan dan kencangkan Motherboard yang sudah terisi komponen ke dalam casing menggunakan baut.',
+          'Pasang Harddisk / SSD (Media Penyimpanan) ke slot yang tersedia di casing.',
+          'Hubungkan semua kabel power dari PSU serta kabel panel depan (Power Button, Reset, LED) ke Motherboard dengan benar.'
+        ]
+      },
+      {
+        id: 'vbox',
+        title: '3. Instalasi Windows 10 Memakai Oracle VirtualBox',
+        description: 'Panduan membuat mesin virtual dan menginstal sistem operasi Windows 10.',
+        tools: ['Oracle VM VirtualBox', 'File ISO Windows 10', 'RAM Host minimal 4–8 GB', 'Ruang Penyimpanan kosong ≥ 50 GB'],
+        showT568B: false,
+        steps: [
+          'Buka aplikasi Oracle VM VirtualBox, lalu klik tombol New untuk membuat mesin virtual baru.',
+          'Masukkan nama virtual machine, tentukan folder penyimpanan, pilih tipe Microsoft Windows dan versi Windows 10 (64-bit).',
+          'Atur alokasi RAM (Memory) minimal 2 GB (2048 MB) atau lebih, lalu buat Virtual Hard Disk baru dengan ukuran disarankan minimal 50 GB.',
+          'Masuk ke menu Settings > Storage, pilih ikon kaset kosong pada bagian Controller: IDE/SATA, lalu masukkan file ISO installer Windows 10.',
+          'Klik Start untuk menyalakan mesin virtual, lalu ikuti instruksi instalasi Windows 10 (pilih bahasa, masukkan serial/skip, partisi disk virtual) hingga selesai.'
+        ]
+      },
+      {
+        id: 'linux',
+        title: '4. Cara Mengganti IP Address di Linux',
+        description: 'Panduan konfigurasi IP Address statis pada sistem operasi Linux (Ubuntu/Debian server).',
+        tools: ['Terminal Linux / SSH', 'Akses sudo / root', 'Editor teks nano', 'Informasi IP, Subnet, Gateway & DNS'],
+        showT568B: false,
+        steps: [
+          'Buka terminal
