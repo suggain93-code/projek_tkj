@@ -32,21 +32,6 @@
             <h2 class="text-lg md:text-xl font-bold text-cyan-500 leading-tight">Jaringan</h2>
           </div>
         </div>
-        
-        <!-- Action Buttons -->
-        <div class="flex items-center gap-2">
-          <button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-sky-300 text-sky-800 text-sm font-semibold hover:bg-sky-50 transition">
-            <i data-lucide="book-open" class="w-4 h-4 text-sky-600"></i>
-            <span>Kuis</span>
-          </button>
-          <button class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-semibold shadow-lg shadow-cyan-500/30 transition">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Tambah Materi</span>
-          </button>
-          <button class="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition">
-            <i data-lucide="moon" class="w-4 h-4"></i>
-          </button>
-        </div>
       </div>
 
       <!-- Badge Status -->
@@ -69,7 +54,7 @@
           Portal Modul & Lab Praktikum TKJ
         </h2>
         <p class="text-slate-600 text-sm md:text-base leading-relaxed">
-          Panduan praktikum lengkap mulai dari perakitan PC, instalasi Windows & Ubuntu Server, Web Server Apache/Nginx, routing MikroTik & Cisco, Fiber Optik, Kalkulator IP, hingga Kuis Interaktif.
+          Panduan praktikum beberapa materi yang dipelajari siswa TKJ sebagian tentang rakit kabel LAN, instal Windows 10 memakai virtual box, merakit PC, mengganti IP di Linux.
         </p>
       </div>
     </section>
@@ -162,6 +147,114 @@
       </div>
     </article>
 
+    <!-- Additional Material 2: Merakit PC -->
+    <article class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm space-y-6">
+      <div>
+        <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">
+          2. Tutorial Merakit PC (Personal Computer)
+        </h2>
+        <p class="text-slate-600 text-sm md:text-base">
+          Langkah-langkah dasar pemasangan komponen hardware komputer ke dalam casing.
+        </p>
+      </div>
+      <div class="space-y-4 text-sm text-slate-700">
+        <ol class="space-y-3">
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">1</span>
+            <p class="pt-0.5">Pasang Processor (CPU), Heatsink/Fan, dan RAM pada Motherboard di atas meja/alas empuk sebelum dimasukkan ke casing.</p>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">2</span>
+            <p class="pt-0.5">Pasang Power Supply Unit (PSU) ke dalam casing komputer.</p>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">3</span>
+            <p class="pt-0.5">Masukkan dan kencangkan Motherboard yang sudah terisi komponen ke dalam casing menggunakan baut.</p>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">4</span>
+            <p class="pt-0.5">Pasang Harddisk / SSD (Media Penyimpanan) ke slot yang tersedia di casing.</p>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">5</span>
+            <p class="pt-0.5">Hubungkan semua kabel power dari PSU serta kabel panel depan (Power Button, Reset, LED) ke Motherboard dengan benar.</p>
+          </li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Additional Material 3: Install Windows 10 with VirtualBox -->
+    <article class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm space-y-6">
+      <div>
+        <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">
+          3. Instalasi Windows 10 Memakai Oracle VirtualBox
+        </h2>
+        <p class="text-slate-600 text-sm md:text-base">
+          Panduan membuat mesin virtual dan menginstal sistem operasi Windows 10.
+        </p>
+      </div>
+      <div class="space-y-4 text-sm text-slate-700">
+        <ol class="space-y-3">
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">1</span>
+            <p class="pt-0.5">Buka aplikasi <b>Oracle VM VirtualBox</b>, lalu klik tombol <b>New</b> untuk membuat mesin virtual baru.</p>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">2</span>
+            <p class="pt-0.5">Masukkan nama virtual machine, tentukan folder penyimpanan, pilih tipe <b>Microsoft Windows</b> dan versi <b>Windows 10 (64-bit)</b>.</p>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">3</span>
+            <p class="pt-0.5">Atur alokasi RAM (Memory) minimal 2 GB (2048 MB) atau lebih, lalu buat Virtual Hard Disk baru dengan ukuran disarankan minimal 50 GB.</p>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">4</span>
+            <p class="pt-0.5">Masuk ke menu <b>Settings</b> > <b>Storage</b>, pilih ikon kaset kosong pada bagian Controller: IDE/SATA, lalu masukkan file ISO installer Windows 10.</p>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">5</span>
+            <p class="pt-0.5">Klik <b>Start</b> untuk menyalakan mesin virtual, lalu ikuti instruksi instalasi Windows 10 (pilih bahasa, masukkan serial/skip, partisi disk virtual) hingga selesai.</p>
+          </li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Additional Material 4: Mengganti IP di Linux -->
+    <article class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm space-y-6">
+      <div>
+        <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">
+          4. Cara Mengganti IP Address di Linux
+        </h2>
+        <p class="text-slate-600 text-sm md:text-base">
+          Panduan konfigurasi IP Address statis pada sistem operasi Linux (Ubuntu/Debian server).
+        </p>
+      </div>
+      <div class="space-y-4 text-sm text-slate-700">
+        <ol class="space-y-3">
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">1</span>
+            <p class="pt-0.5">Buka terminal Linux, lalu cek nama interface jaringan yang aktif menggunakan perintah: <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">ip a</code> atau <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">ifconfig</code>.</p>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">2</span>
+            <p class="pt-0.5">Untuk Ubuntu/Debian modern (Netplan), buka file konfigurasi network dengan teks editor nano: <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">sudo nano /etc/netplan/01-netcfg.yaml</code> (nama file bisa berbeda).</p>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">3</span>
+            <p class="pt-0.5">Ubah konfigurasi DHCP menjadi statis dan masukkan alamat IP, Gateway, serta DNS sesuai kebutuhan jaringan Anda.</p>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">4</span>
+            <p class="pt-0.5">Simpan file konfigurasi (tekan <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">Ctrl+O</code>, lalu <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">Enter</code>, dan keluar dengan <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">Ctrl+X</code>).</p>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs">5</span>
+            <p class="pt-0.5">Terapkan perubahan konfigurasi dengan perintah: <code class="bg-slate-100 px-2 py-0.5 rounded text-slate-800 font-mono">sudo netplan apply</code>.</p>
+          </li>
+        </ol>
+      </div>
+    </article>
+
     <!-- Section Komentar Supabase -->
     <section class="bg-white rounded-3xl p-6 md:p-8 border border-slate-100 shadow-sm space-y-6">
       <div class="flex items-center gap-2 text-slate-900 border-b border-slate-100 pb-3">
@@ -234,45 +327,3 @@
 
       daftarEl.innerHTML = '';
       data.forEach(item => {
-        const li = document.createElement('li');
-        li.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-100 text-sm flex flex-col gap-1';
-        li.innerHTML = `
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-cyan-100 text-cyan-700 flex items-center justify-center font-bold text-xs">
-              ${item.nama ? item.nama.charAt(0).toUpperCase() : 'U'}
-            </span>
-            <span class="font-bold text-slate-800">${item.nama}</span>
-          </div>
-          <p class="text-slate-600 pl-8">${item.pesan}</p>
-        `;
-        daftarEl.appendChild(li);
-      });
-    }
-
-    document.getElementById('formKomentar').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const namaInput = document.getElementById('nama').value;
-      const pesanInput = document.getElementById('pesan').value;
-      const statusTeks = document.getElementById('status');
-
-      statusTeks.className = "text-xs font-semibold text-cyan-600";
-      statusTeks.innerText = "Mengirim data...";
-      
-      const { error } = await db.from('komentar').insert([{ nama: namaInput, pesan: pesanInput }]);
-
-      if (error) {
-        statusTeks.className = "text-xs font-semibold text-rose-500";
-        statusTeks.innerText = "Gagal mengirim: " + error.message;
-      } else {
-        statusTeks.className = "text-xs font-semibold text-emerald-600";
-        statusTeks.innerText = "Berhasil! Komentar tersimpan.";
-        document.getElementById('formKomentar').reset();
-        muatKomentar();
-      }
-    });
-
-    // Load initial comments
-    muatKomentar();
-  </script>
-</body>
-</html>
