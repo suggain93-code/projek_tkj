@@ -354,13 +354,384 @@
                     tips: "Untuk pc ke Pc modern (Auto-MDIX), Urutan Straight atau Cross dapat bekerja otomatis, namun standar penataan urutan warna kabel tetap wajib."
         },
         {
-            id: 2,
-            title: "Membuat jaringan LAN",
-            category: "lan",
-            categoryLabel: "Jaringan Local",
-            icon:"fa-network-wired",
-            shortDesc: "Menghubungkan beberapa perangkat komputer dalam area local menggunakan Switch/hub.",
-            tools: "kabel UTP Straight (secukupnya), switch 8-Port, PC Client (3-5 unit), sumber listrik.",
-            steps: [
-                "Hubungkan Switch ke sumber daya listrik
+            [
+    {
+        id: 2,
+        title: "Membuat jaringan LAN",
+        category: "lan",
+        categoryLabel: "Jaringan Lokal",
+        icon: "fa-network-wired",
+        shortDesc: "Menghubungkan beberapa perangkat Komputer dalam satu area lokal menggunakan Switch/Hub.",
+        tools: "Kabel UTP Straight (Secukupnya), Switch 8-Port, PC Client (3-5 unit), Sumber Listrik.",
+        steps: [
+            "Hubungkan Switch ke sumber daya listrik dan nyalakan.",
+            "Hubungkan setiap PC ke port Switch menggunakan kabel UTP Straight.",
+            "Pastikan indikator LED pada port Switch menyala hijau/berkedip menandakan Link Active.",
+            "Atur alamat IP tiap PC dalam subnet yang sama (misal 192.168.1.X /24).",
+            "Uji komunikasi antar komputer menggunakan perintah Ping di Command Prompt."
+        ],
+        tips: "Pastikan Workgroup pada setiap PC Windows disamakan (default: WORKGROUP) untuk mempermudah deteksi antar PC."
+    },
+    {
+        id: 3,
+        title: "Mengatur IP Address komputer",
+        category: "lan",
+        categoryLabel: "Konfigurasi OS",
+        icon: "fa-sliders",
+        shortDesc: "Langkah-langkah menetapkan IP Statis (IPv4) pada Sistem Operasi Windows.",
+        tools: "PC / Laptop dengan OS Windows 10/11.",
+        steps: [
+            "Tekan tombol Win + R, ketik 'ncpa.cpl' dan tekan Enter untuk membuka Network Connections.",
+            "Klik kanan pada adapter 'Ethernet' atau 'Wi-Fi' lalu pilih 'Properties'.",
+            "Pilih 'Internet Protocol Version 4 (TCP/IPv4)' lalu klik tombol 'Properties'.",
+            "Pilih opsi 'Use the following IP address'.",
+            "Isikan IP Address (contoh: 192.168.1.10), Subnet Mask (255.255.255.0), dan Gateway (192.168.1.1).",
+            "Klik OK lalu Close untuk menyimpan pengaturan."
+        ],
+        tips: "Jangan menggunakan IP yang sama pada dua komputer berbeda dalam satu jaringan agar tidak terjadi IP Address Conflict."
+    },
+    {
+        id: 4,
+        title: "Menghitung subnetting IPv4",
+        category: "lan",
+        categoryLabel: "Teori & Kalkulasi",
+        icon: "fa-calculator",
+        shortDesc: "Metode penghitungan Subnet Mask, Network ID, Broadcast ID, dan Host Range IPv4.",
+        tools: "Kertas, Pulpen / Kalkulator Subnetting.",
+        steps: [
+            "Tentukan Prefiks CIDR yang dibutuhkan (contoh: /26).",
+            "Hitung Subnet Mask: /26 berarti 26 bit bernilai 1 -> 255.255.255.192.",
+            "Hitung jumlah Subnet: 2^x (x = bit 1 pada oktet terakhir = 2) -> 2^2 = 4 Subnet.",
+            "Hitung jumlah Host per Subnet: 2^y - 2 (y = bit 0 = 6) -> 2^6 - 2 = 62 Host valid.",
+            "Hitung Blok Subnet: 256 - 192 = 64. Kelipatan: 0, 64, 128, 192.",
+            "Tentukan range IP Host valid untuk Subnet pertama: 192.168.1.1 hingga 192.168.1.62."
+        ],
+        tips: "IP pertama adalah Network ID dan IP terakhir adalah Broadcast ID, keduanya tidak boleh dipasang pada perangkat Client."
+    },
+    {
+        id: 5,
+        title: "Membuat topologi jaringan menggunakan Cisco Packet Tracer",
+        category: "cisco",
+        categoryLabel: "Simulasi Jaringan",
+        icon: "fa-diagram-project",
+        shortDesc: "Simulasi perancangan topologi Star / Tree interaktif dengan Cisco Packet Tracer.",
+        tools: "Software Cisco Packet Tracer terinstall di PC.",
+        steps: [
+            "Buka aplikasi Cisco Packet Tracer.",
+            "Pilih perangkat 'End Devices' lalu drag 4 unit PC ke workspace.",
+            "Pilih perangkat 'Network Devices' -> 'Switches' (tipe 2960) drag ke tengah workspace.",
+            "Gunakan kabel 'Copper Straight-Through' untuk menghubungkan masing-masing PC ke port FastEthernet Switch.",
+            "Klik tiap PC -> Tab Desktop -> IP Configuration -> Masukkan IP 192.168.10.x.",
+            "Gunakan ikon Amplop (Simple PDU) untuk menguji pengiriman paket antar PC."
+        ],
+        tips: "Jika indikator lampu kabel berwarna hijau, artinya jalur koneksi antar perangkat siap digunakan."
+    },
+    {
+        id: 6,
+        title: "Menghubungkan beberapa komputer dalam satu jaringan",
+        category: "lan",
+        categoryLabel: "Jaringan Skala Menengah",
+        icon: "fa-desktop",
+        shortDesc: "Interkoneksi antar segmen menggunakan Switch unmanaged/managed.",
+        tools: "Switch 16/24 Port, PC Client, Kabel UTP Patch Straight.",
+        steps: [
+            "Susun tata letak PC dalam meja praktikum lab.",
+            "Tarik kabel LAN dari setiap PC menuju Switch pusat.",
+            "Nyalakan semua PC dan pastikan adaptor LAN di-set Auto (DHCP) atau IP Statis berurutan.",
+            "Lakukan verifikasi konektivitas jaringan secara simultan."
+        ],
+        tips: "Labeli ujung kabel LAN dengan angka PC untuk memudahkan troubleshooting saat ada kendala port mati."
+    },
+    {
+        [
+    {
+        id: 7,
+        title: "Membuat jaringan client-server",
+        category: "cisco",
+        categoryLabel: "Layanan Server",
+        icon: "fa-server",
+        shortDesc: "Konfigurasi server terpusat (Web/DHCP/DNS) yang memberikan layanan ke PC client.",
+        tools: "Cisco Packet Tracer / PC Server Windows Server / Linux.",
+        steps: [
+            "Tambahkan 1 Server dan 3 PC Client pada simulasi/fisik.",
+            "Atur IP Statis pada Server (contoh: 192.168.1.254/24).",
+            "Aktifkan Service HTTP / WEB Server dan edit file index.html.",
+            "Aktifkan Service DNS Server, petakan domain 'labtkj.com' ke IP Server 192.168.1.254.",
+            "Pada PC Client, ubah DNS Server menjadi 192.168.1.254.",
+            "Buka Web Browser di Client, akses 'labtkj.com'."
+        ],
+        tips: "Server membutuhkan alamat IP Statis agar client selalu dapat mengakses layanan tanpa perubahan alamat IP."
+    },
+    {
+        id: 8,
+        title: "Melakukan sharing file antar-komputer",
+        category: "lan",
+        categoryLabel: "Sharing Resource",
+        icon: "fa-folder-open",
+        shortDesc: "Membuka akses folder lokal di Windows agar bisa diakses PC lain dalam jaringan.",
+        tools: "2 Komputer terhubung LAN.",
+        steps: [
+            "Buka Advanced Sharing Settings di Control Panel, aktifkan 'Turn on network discovery' dan 'Turn on file sharing'.",
+            "Buat folder baru di Drive D: dengan nama 'Data_TKJ'.",
+            "Klik kanan folder -> Properties -> Tab 'Sharing' -> Klik 'Advanced Sharing'.",
+            "Centang 'Share this folder', klik tombol 'Permissions' dan beri centang 'Full Control' / 'Read'.",
+            "Di PC Client, tekan Win + R, ketik `\\\\192.168.1.X` (IP PC Server) lalu Enter.",
+            "Folder yang di-share akan muncul dan siap diakses."
+        ],
+        tips: "Matikan Password Protected Sharing di Control Panel jika ingin berbagi file tanpa autentikasi kredensial login Windows."
+    },
+    {
+        id: 9,
+        title: "Melakukan sharing printer",
+        category: "lan",
+        categoryLabel: "Sharing Resource",
+        icon: "fa-print",
+        shortDesc: "Membagi printer yang terpasang pada satu PC agar bisa mencetak dokumen dari PC lain.",
+        tools: "Printer USB, PC Host Printer, PC Client, Kabel LAN.",
+        steps: [
+            "Hubungkan Printer ke PC Host via kabel USB dan install driver printer.",
+            "Buka Control Panel -> Devices and Printers di PC Host.",
+            "Klik kanan printer yang aktif -> Printer Properties -> Tab 'Sharing'.",
+            "Centang 'Share this printer' dan beri nama Share Name (misal: Printer_Lab).",
+            "Di PC Client, buka `\\\\IP_PC_Host` via Run (Win+R).",
+            "Klik kanan ikon Printer yang muncul lalu pilih 'Connect' / Install Driver."
+        ],
+        tips: "Pastikan PC Host yang terhubung langsung ke printer berada dalam keadaan menyala saat PC Client hendak mencetak."
+    },
+    {
+        [
+    {
+        id: 10,
+        title: "Menguji koneksi menggunakan perintah Ping",
+        category: "lan",
+        categoryLabel: "Troubleshooting Dasar",
+        icon: "fa-terminal",
+        shortDesc: "Menggunakan utility Command Line Interface (CLI) ping untuk memeriksa latency dan packet loss.",
+        tools: "PC Windows/Linux terhubung jaringan.",
+        steps: [
+            "Buka Command Prompt (ketik 'cmd' di pencarian Windows).",
+            "Ketik perintah `ping 192.168.1.1` lalu tekan Enter.",
+            "Amati respons balasan:",
+            "- 'Reply from... bytes=32 time=1ms TTL=64' -> Koneksi Bagus.",
+            "- 'Request timed out (RTO)' -> Kabel terputus / Firewall aktif / IP tidak ditemukan.",
+            "- 'Destination host unreachable' -> Rute / Gateway tidak ditemukan.",
+            "Ketik `ping -t 192.168.1.1` untuk melakukan ping secara terus menerus (Stop dengan Ctrl+C)."
+        ],
+        tips: "Jika ping gagal padahal fisik kabel terpasang, coba matikan Windows Defender Firewall sementara waktu."
+    },
+    {
+        id: 11,
+        title: "Mengidentifikasi masalah koneksi jaringan",
+        category: "lan",
+        categoryLabel: "Troubleshooting",
+        icon: "fa-user-gear",
+        shortDesc: "SOP menganalisis kerusakan jaringan dari Layer 1 Fisik hingga Layer 3 Network.",
+        tools: "LAN Tester, Command Prompt (ipconfig, ping, tracert).",
+        steps: [
+            "Cek Layer Fisik (Layer 1): Apakah lampu LAN card di PC dan LED Port Switch menyala?",
+            "Cek IP Configuration (Layer 3): Ketik `ipconfig /all` di CMD. Pastikan IP dan Subnet Mask sudah sesuai.",
+            "Cek Loopback: Ketik `ping 127.0.0.1`. Jika RTO, ada masalah pada TCP/IP stack OS.",
+            "Cek Gateway: Ketik `ping [IP_Gateway]`. Jika gagal, periksa switch atau router lokal.",
+            "Gunakan `tracert 8.8.8.8` untuk melacak di hop mana koneksi internet terputus."
+        ],
+        tips: "Selalu mulai diagnosa masalah dari fisik kabel sebelum merubah konfigurasi software/IP."
+    },
+    {
+        id: 12,
+        title: "Membuat jaringan sederhana untuk laboratorium komputer",
+        category: "cisco",
+        categoryLabel: "Projek Topologi Lab",
+        icon: "fa-building-columns",
+        shortDesc: "Desain dan implementasi jaringan Lab Sekolah dengan 20 PC Client dan 1 Router Gateway.",
+        tools: "Cisco Packet Tracer / Hardware Lab (Switch 24p, Router MikroTik, 20 PC).",
+        steps: [
+            "Rancang Topologi Star menggunakan 1 Router MikroTik & 1 Switch 24-Port.",
+            "Tentukan alokasi IP Lab: Network 192.168.100.0/24.",
+            "Konfigurasi IP Router Port Ether2 sebagai Gateway Lab (192.168.100.1).",
+            "Konfigurasi DHCP Server di Router agar 20 PC mendapatkan IP otomatis dari range .2 s/d .25.",
+            "Uji tes koneksi menyeluruh antar seluruh Client di Lab."
+        ],
+        tips: "Gunakan pengikatan IP berdasarkan MAC Address (DHCP Static Lease) agar PC Lab selalu memiliki IP tetap."
+    },
+    {
+        id: 13,
+        title: "Konfigurasi dasar MikroTik",
+        category: "mikrotik",
+        categoryLabel: "Routerboard",
+        icon: "fa-microchip",
+        shortDesc: "Langkah awal menyetel MikroTik RouterBoard baru menggunakan software Winbox.",
+        tools: "Routerboard MikroTik (hEX / RB951), Software Winbox, Kabel LAN.",
+        steps: [
+            "Hubungkan Ether2 MikroTik ke LAN PC, dan Ether1 ke sumber Internet/ISP.",
+            "Buka Winbox, klik tab 'Neighbors', pilih MAC Address MikroTik lalu klik 'Connect' (User: admin, Pass: kosong).",
+            "Reset konfigurasi awal agar bersih via menu: System -> Reset Configuration (centang No Default Configuration).",
+            "Beri nama Router via menu: System -> Identity (misal: 'Router-TKJ-Lab').",
+            "Atur keamanan akun login via menu: System -> Users."
+        ],
+        tips: "Selalu hubungkan Winbox via MAC Address jika IP MikroTik belum dikonfigurasi."
+    },
+    {
+        id: 14,
+        title: "Mengatur IP Address MikroTik",
+        category: "mikrotik",
+        categoryLabel: "Routerboard",
+        icon: "fa-network-wired",
+        shortDesc: "Menambahkan IP Address pada interface ethernet MikroTik via Winbox.",
+        tools: "MikroTik RB, Software Winbox.",
+        steps: [
+            "Buka Winbox, klik menu 'IP' -> 'Addresses'.",
+            "Klik tombol Tambah (+ berwarna hijau).",
+            "Pada kolom Address masukkan: `192.168.20.1/24`.",
+            "Pada pilihan Interface pilih: `ether2` (Interface yang menuju LAN Client).",
+            "Klik Apply lalu OK.",
+            "Ulangi untuk interface ether1 sesuai alokasi IP ISP jika menggunakan statis."
+        ],
+        tips: "Pastikan mencantumkan CIDR (seperti /24) di belakang alamat IP agar Subnet Mask otomatis terbentuk."
+    },
+    {
+        id: 15,
+        title: "Mengatur DHCP Client",
+        category: "mikrotik",
+        categoryLabel: "Routerboard",
+        icon: "fa-download",
+        shortDesc: "Mengonfigurasi interface MikroTik agar menerima IP & Internet otomatis dari Modem ISP.",
+        tools: "MikroTik RB terhubung ISP di Ether1, Winbox.",
+        steps: [
+            "Buka Winbox -> Klik menu 'IP' -> 'DHCP Client'.",
+            "Klik tombol Tambah (+).",
+            "Pilih Interface: `ether1`.",
+            "Centang 'Use Peer DNS' dan 'Use Peer NTP'.",
+            "Set 'Add Default Route' = `yes` (agar default route ke internet otomatis terbuat).",
+            "Klik Apply -> OK. Pastikan status berubah menjadi 'bound' dan IP terisi otomatis."
+        ],
+        tips: "Uji ping dari terminal MikroTik (New Terminal -> `ping 8.8.8.8`) untuk memastikan router sudah terkoneksi ke internet."
+    },
+    {
+        [
+    {
+        id: 16,
+        title: "Mengatur DHCP Server",
+        category: "mikrotik",
+        categoryLabel: "Routerboard Services",
+        icon: "fa-upload",
+        shortDesc: "Membuat alokasi pendistribusian IP Address otomatis bagi komputer Client di LAN.",
+        tools: "MikroTik RB, Winbox.",
+        steps: [
+            "Buka Winbox -> Klik menu 'IP' -> 'DHCP Server'.",
+            "Klik tombol 'DHCP Setup'.",
+            "Pilih DHCP Server Interface: `ether2` -> Klik Next.",
+            "DHCP Address Space: `192.168.20.0/24` -> Klik Next.",
+            "Gateway for DHCP Network: `192.168.20.1` -> Klik Next.",
+            "Addresses to Give Out: `192.168.20.2-192.168.20.100` -> Klik Next.",
+            "DNS Servers: `8.8.8.8, 8.8.4.4` -> Klik Next.",
+            "Lease Time: `08:00:00` -> Klik Next hingga Setup Completed Successfully."
+        ],
+        tips: "Pastikan PC Client diatur ke mode 'Obtain an IP address automatically'."
+    },
+    {
+        id: 17,
+        title: "Membuat jaringan Hotspot",
+        category: "mikrotik",
+        categoryLabel: "Hotspot & Wireless",
+        icon: "fa-wifi",
+        shortDesc: "Menyiapkan gerbang otentikasi Wi-Fi / LAN Hotspot di MikroTik.",
+        tools: "MikroTik RB (Built-in WiFi / connected to Access Point), Winbox.",
+        steps: [
+            "Buka Winbox -> Klik menu 'IP' -> 'Hotspot'.",
+            "Pada tab Servers, klik tombol 'Hotspot Setup'.",
+            "Pilih Hotspot Interface: `wlan1` atau `ether3` -> Klik Next.",
+            "Set Local Address: `10.10.10.1/24` (Masquerade Network centang) -> Next.",
+            "Address Pool: `10.10.10.2-10.10.10.254` -> Next.",
+            "Select Certificate: `none` -> Next.",
+            "IP Address of SMTP Server: `0.0.0.0` -> Next.",
+            "DNS Servers: `8.8.8.8` -> Next.",
+            "DNS Name: `hotspot.tkj.sch.id` -> Next.",
+            "Buat User Admin awal (User: admin, Pass: admin) -> Click Next (Finished)."
+        ],
+        tips: "DNS Name digunakan oleh user sebagai URL alternatif untuk membuka halaman login."
+    },
+    {
+        id: 18,
+        title: "Membuat username dan password Hotspot",
+        category: "mikrotik",
+        categoryLabel: "Hotspot & Wireless",
+        icon: "fa-user-lock",
+        shortDesc: "Manajemen pembuatan akun pengguna Hotspot (Voucher/Siswa/Guru).",
+        tools: "MikroTik RB, Winbox / User Manager.",
+        steps: [
+            "Buka Winbox -> IP -> Hotspot -> Tab 'Users'.",
+            "Klik tombol Tambah (+).",
+            "Pilih Server: `all` atau `hotspot1`.",
+            "Isi kolom Name: `siswa1`.",
+            "Isi kolom Password: `tkj123`.",
+            "Pilih Profile: `default` (atau Profile kecepatan yang sudah ditentukan).",
+            "Klik Apply -> OK.",
+            "Uji login dari smartphone/laptop client dengan menghubungkan ke Wi-Fi dan mengisi username tersebut."
+        ],
+        tips: "Gunakan Fitur User Profile untuk membatasi durasi aktif voucher atau batasan perangkat (Shared Users)."
+    },
+    {
+        id: 19,
+        title: "Membuat halaman login Hotspot",
+        category: "mikrotik",
+        categoryLabel: "Web Design & Hotspot",
+        icon: "fa-right-to-bracket",
+        shortDesc: "Mengganti dan mengustomisasi template HTML Captive Portal Login Hotspot MikroTik.",
+        tools: "File HTML Template Hotspot, Application Winbox / FTP Software.",
+        steps: [
+            "Buka Winbox -> Klik menu 'Files'.",
+            "Cari folder tempat file hotspot berada (default folder: `flash/hotspot` atau `hotspot`).",
+            "Download file `login.html` ke komputer lokal.",
+            "Edit `login.html` menggunakan Code Editor (masukkan Logo TKJ dan Teks Selamat Datang).",
+            "Drag & Drop kembali file HTML yang di-custom ke dalam folder Files MikroTik via Winbox.",
+            "Buka browser di Client dan hubungkan ke Wi-Fi untuk melihat tampilan login baru."
+        ],
+        tips: "Pastikan variabel form HTML seperti `$(link-login-only)` dan input `username` / `password` tidak terhapus."
+    },
+    {
+        id: 20,
+        title: "Mengatur manajemen bandwidth",
+        category: "mikrotik",
+        categoryLabel: "Traffic Control",
+        icon: "fa-gauge-high",
+        shortDesc: "Membatasi kecepatan Download dan Upload setiap pengguna memakai Simple Queue.",
+        tools: "MikroTik RB, Winbox.",
+        steps: [
+            "Buka Winbox -> Klik menu 'Queues' -> Tab 'Simple Queues'.",
+            "Klik tombol Tambah (+).",
+            "Kolom Name: `Limit-Lab-Komputer`.",
+            "Kolom Target: `192.168.20.0/24` (atau IP spesifik client).",
+            "Target Upload Max Limit: set ke `2M` (2 Mbps).",
+            "Target Download Max Limit: set ke `5M` (5 Mbps).",
+            "Klik Apply -> OK.",
+            "Uji pembatasan kecepatan menggunakan website Speedtest di PC Client."
+        ],
+        tips: "Simple Queue dibaca secara berurutan dari atas ke bawah (Top-to-Bottom processing)."
+    },
+    {
+        id: 21,
+        title: "Membagi bandwidth menggunakan metode PCQ",
+        category: "mikrotik",
+        categoryLabel: "Traffic Control Advanced",
+        icon: "fa-chart-pie",
+        shortDesc: "Penerapan Per Connection Queue (PCQ) agar alokasi bandwidth terbagi adil secara otomatis.",
+        tools: "MikroTik RB, Winbox.",
+        steps: [
+            "Buka Winbox -> Queues -> Tab 'Queue Types'.",
+            "Buat Queue Type baru untuk Download: Name: `PCQ-Download`, Kind: `pcq`, Rate: `0`, Classifier: Centang `Dst. Address`.",
+            "Buat Queue Type baru untuk Upload: Name: `PCQ-Upload`, Kind: `pcq`, Rate: `0`, Classifier: Centang `Src. Address`.",
+            "Pindah ke Tab 'Simple Queues' -> Tambah (+).",
+            "Name: `Total-PCQ-Bandwidth`, Target: `192.168.20.0/24`, Max Limit: Upload `10M`, Download `20M`.",
+            "Klik tab 'Advanced' -> Ubah Queue Type: Target Upload = `PCQ-Upload`, Target Download = `PCQ-Download`.",
+            "Klik Apply -> OK."
+        ],
+        tips: "PCQ sangat efektif untuk mencegah satu user menyedot seluruh kuota jaringan (anti-lag saat banyak user)."
+    }
+];
+//status state modul aktif
+let currentActiveModule= null;
+        
+
+
+
     </script>
