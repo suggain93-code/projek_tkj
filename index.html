@@ -3,957 +3,495 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TKJ Learning Hub - Teknik Komputer dan Jaringan</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Portal Materi Projek TKJ</title>
+    <!-- Tailwind CSS untuk desain modern & responsif -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Supabase JS Client library -->
+    <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            900: '#1e3a8a',
-                        },
-                        tech: {
-                            dark: '#0f172a',
-                            card: '#1e293b',
-                            accent: '#06b6d4'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #475569;
-        }
-    </style>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
-    <!-- Supabase Config Indicator / Notice -->
-    <div id="supabase-status-bar" class="bg-amber-500/20 border-b border-amber-500/30 text-amber-200 px-4 py-2 text-xs text-center flex items-center justify-center gap-2">
-        <i class="fa-solid fa-triangle-exclamation text-amber-400"></i>
-        <span>Mode Standalone / Demo: Untuk menghubungkan ke database Supabase Anda, sesuaikan <code>SUPABASE_URL</code> dan <code>SUPABASE_KEY</code> di script aplikasi.</span>
-    </div>
-
-    <!-- Header / Navbar -->
-    <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Logo & Brand Name -->
-            <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 p-0.5 shadow-lg shadow-blue-500/20">
-                    <div class="w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center">
-                        <i class="fa-solid fa-[#00d2ff] fa-network-wired text-2xl text-cyan-400"></i>
-                    </div>
+    <!-- NAVBAR: Logo di kiri atas + Teks "Teknik Jaringan Komputer" -->
+    <nav class="bg-blue-900 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <!-- Logo TKJ (Ikon Jaringan) -->
+                <div class="bg-blue-600 p-2.5 rounded-lg shadow-inner flex items-center justify-center">
+                    <i class="fa-solid fa-network-wired text-2xl text-white"></i>
                 </div>
                 <div>
-                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-cyan-400 bg-clip-text text-transparent">
-                        Teknik Komputer dan Jaringan
-                    </h1>
-                    <p class="text-xs text-cyan-400 font-medium tracking-wide">TKJ PRACTICE & LEARNING CENTER</p>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-wide">Teknik Jaringan Komputer</h1>
+                    <p class="text-xs text-blue-200">Portal Modul & Praktikum Siswa TKJ</p>
                 </div>
             </div>
+        </div>
+    </nav>
 
-            <!-- Header Quick Actions -->
-            <div class="flex items-center gap-3">
-                <button onclick="scrollToSection('materi-grid')" class="hidden sm:flex items-center gap-2 bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 border border-blue-500/30 px-4 py-2 rounded-lg text-sm font-semibold transition-all">
-                    <i class="fa-solid fa-book-open"></i> Modul Praktikum
-                </button>
-                <button onclick="openFeedbackModal('Umum / General')" class="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-md shadow-cyan-500/10 transition-all">
-                    <i class="fa-solid fa-comment-dots"></i> Kirim Masukan
-                </button>
+    <!-- HERO SECTION: Penjelasan Program TKJ -->
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 py-10 md:py-12">
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-r-xl shadow-sm">
+                <h2 class="text-lg font-bold text-blue-900 mb-2">Tentang Pembelajaran Praktikum TKJ</h2>
+                <p class="text-slate-700 leading-relaxed text-sm md:text-base">
+                    Kami menyajikan berbagai program yang dipelajari oleh siswa TKJ berupa: 
+                    <strong>Menghubungkan dua komputer menggunakan kabel LAN</strong>, <strong>Membuat jaringan LAN</strong>, 
+                    <strong>Mengatur IP Address komputer</strong>, <strong>Menghitung subnetting IPv4</strong>, 
+                    <strong>Membuat topologi jaringan menggunakan Cisco Packet Tracer</strong>, <strong>Menghubungkan beberapa komputer dalam satu jaringan</strong>, 
+                    <strong>Membuat jaringan client-server</strong>, <strong>Melakukan sharing file antar-komputer</strong>, 
+                    <strong>Melakukan sharing printer</strong>, <strong>Menguji koneksi menggunakan perintah Ping</strong>, 
+                    <strong>Mengidentifikasi masalah koneksi jaringan</strong>, <strong>Membuat jaringan sederhana untuk laboratorium komputer</strong>, 
+                    <strong>Konfigurasi dasar MikroTik</strong>, <strong>Mengatur IP Address MikroTik</strong>, 
+                    <strong>Mengatur DHCP Client</strong>, <strong>Mengatur DHCP Server</strong>, 
+                    <strong>Membuat jaringan Hotspot</strong>, <strong>Membuat username dan password Hotspot</strong>, 
+                    <strong>Membuat halaman login Hotspot</strong>, <strong>Mengatur manajemen bandwidth</strong>, hingga 
+                    <strong>Membagi bandwidth menggunakan metode PCQ</strong>.
+                </p>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-grow">
-        <!-- Hero Section -->
-        <section class="relative py-12 lg:py-16 overflow-hidden bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-b border-slate-800/80">
-            <!-- Glowing Background Accents -->
-            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-blue-600/10 blur-[120px] pointer-events-none rounded-full"></div>
-            
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="max-w-4xl mx-auto text-center">
-                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-6">
-                        <i class="fa-solid fa-laptop-code"></i> Portal Pembelajaran Interaktif TKJ
-                    </span>
-                    <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-6">
-                        Program Pembelajaran & <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Projek Praktikum TKJ</span>
-                    </h2>
-                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed bg-slate-900/60 p-6 rounded-2xl border border-slate-800 text-left shadow-inner">
-                        Kami menyajikan berbagai program pembelajaran dan projek praktikum teknikal yang dipelajari oleh siswa TKJ, meliputi 
-                        <strong class="text-cyan-400">Menghubungkan dua komputer menggunakan kabel LAN</strong>, 
-                        <strong class="text-cyan-400">Membuat jaringan LAN</strong>, 
-                        <strong class="text-cyan-400">Mengatur IP Address komputer</strong>, 
-                        <strong class="text-cyan-400">Menghitung subnetting IPv4</strong>, 
-                        <strong class="text-cyan-400">Membuat topologi jaringan menggunakan Cisco Packet Tracer</strong>, 
-                        <strong class="text-cyan-400">Menghubungkan beberapa komputer dalam satu jaringan</strong>, 
-                        <strong class="text-cyan-400">Membuat jaringan client-server</strong>, 
-                        <strong class="text-cyan-400">Melakukan sharing file antar-komputer</strong>, 
-                        <strong class="text-cyan-400">Melakukan sharing printer</strong>, 
-                        <strong class="text-cyan-400">Menguji koneksi menggunakan perintah Ping</strong>, 
-                        <strong class="text-cyan-400">Mengidentifikasi masalah koneksi jaringan</strong>, 
-                        <strong class="text-cyan-400">Membuat jaringan sederhana untuk laboratorium komputer</strong>, 
-                        <strong class="text-cyan-400">Konfigurasi dasar MikroTik</strong>, 
-                        <strong class="text-cyan-400">Mengatur IP Address MikroTik</strong>, 
-                        <strong class="text-cyan-400">Mengatur DHCP Client</strong>, 
-                        <strong class="text-cyan-400">Mengatur DHCP Server</strong>, 
-                        <strong class="text-cyan-400">Membuat jaringan Hotspot</strong>, 
-                        <strong class="text-cyan-400">Membuat username dan password Hotspot</strong>, 
-                        <strong class="text-cyan-400">Membuat halaman login Hotspot</strong>, 
-                        <strong class="text-cyan-400">Mengatur manajemen bandwidth</strong>, dan 
-                        <strong class="text-cyan-400">Membagi bandwidth menggunakan metode PCQ</strong>.
-                    </p>
-                </div>
-            </div>
-        </section>
+    <!-- MAIN CONTENT: Daftar Program / Materi Praktikum -->
+    <main class="max-w-6xl mx-auto px-4 py-10">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-2xl font-bold text-slate-800">Daftar Program Praktikum</h3>
+            <span class="text-sm text-slate-500 bg-slate-200 px-3 py-1 rounded-full font-medium">21 Modul Tersedia</span>
+        </div>
 
-        <!-- Search & Filter Bar -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20" id="materi-grid">
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl backdrop-blur-md flex flex-col md:flex-row items-center justify-between gap-4">
-                <div class="relative w-full md:w-96">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input type="text" id="searchInput" placeholder="Cari materi praktikum (misal: MikroTik, LAN, Ping)..." 
-                           class="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-all">
-                </div>
-                
-                <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
-                    <button onclick="filterCategory('all')" class="category-btn active bg-blue-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all" data-cat="all">Semua Modul</button>
-                    <button onclick="filterCategory('lan')" class="category-btn bg-slate-800 text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all" data-cat="lan">Dasar & Cable LAN</button>
-                    <button onclick="filterCategory('cisco')" class="category-btn bg-slate-800 text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all" data-cat="cisco">Cisco Packet Tracer</button>
-                    <button onclick="filterCategory('mikrotik')" class="category-btn bg-slate-800 text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all" data-cat="mikrotik">MikroTik & Router</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Program & Practice Grid -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div id="programGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Program Cards akan di-generate via JavaScript -->
-            </div>
-        </section>
+        <!-- Grid Kartu Materi (Di-render otomatis oleh JavaScript) -->
+        <div id="materi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Kartu akan muncul di sini -->
+        </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-slate-900 border-t border-slate-800 py-8 text-center text-slate-400 text-sm">
-        <div class="max-w-7xl mx-auto px-4">
-            <p>© 2026 Teknik Komputer dan Jaringan. Modul Pembelajaran Praktikum Sekolah Menengah Kejuruan.</p>
-            <p class="text-xs text-slate-500 mt-2">Dibuat untuk memfasilitasi pembelajaran praktikum jaringan komputer secara mandiri & terstruktur.</p>
-        </div>
-    </footer>
+    <!-- MODAL 1: Langkah-Langkah Praktek -->
+    <div id="modal-praktek" class="fixed inset-0 bg-slate-900/70 hidden items-center justify-center z-50 p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Header Modal -->
+            <div class="bg-blue-900 text-white px-6 py-4 flex justify-between items-center">
+                <h4 id="modal-judul" class="text-lg font-bold pr-4">Judul Materi</h4>
+                <span class="text-xs bg-blue-700 px-2.5 py-1 rounded">Panduan Praktek</span>
+            </div>
+            
+            <!-- Isi Langkah Praktek -->
+            <div class="p-6 overflow-y-auto space-y-4 flex-1">
+                <p class="text-sm text-slate-500 font-medium">Ikuti langkah-langkah praktikum berikut secara berurutan:</p>
+                <ol id="modal-langkah" class="list-decimal list-inside space-y-3 text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <!-- Langkah-langkah akan dimuat di sini -->
+                </ol>
+            </div>
 
-    <!-- MODAL 1: Detail Langkah Praktikum -->
-    <div id="practiceModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-slate-900 border border-slate-800 w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden my-8 transform transition-all">
-            <!-- Modal Header -->
-            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-6 border-b border-slate-800 flex items-start justify-between">
-                <div class="flex items-center gap-3">
-                    <div id="modalIconContainer" class="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl">
-                        <i class="fa-solid fa-ethernet"></i>
-                    </div>
-                    <div>
-                        <span id="modalCategoryTag" class="text-xs font-semibold text-cyan-400 uppercase tracking-wider">Kategori</span>
-                        <h3 id="modalTitle" class="text-xl font-bold text-white">Judul Praktikum</h3>
-                    </div>
-                </div>
-                <button onclick="closePracticeModal()" class="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-800 transition-all">
-                    <i class="fa-solid fa-xmark text-xl"></i>
+            <!-- Footer Modal (Tombol Selesai & Kembali) -->
+            <div class="bg-slate-100 px-6 py-4 border-t border-slate-200 flex justify-end">
+                <button onclick="selesaiBaca()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg transition flex items-center gap-2 shadow">
+                    <i class="fa-solid fa-check-circle"></i> Selesai Membaca & Kembali
                 </button>
-            </div>
-
-            <!-- Modal Content (Steps) -->
-            <div class="p-6 max-h-[65vh] overflow-y-auto space-y-6 text-slate-300">
-                <!-- Deskripsi & Tools -->
-                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80">
-                    <h4 class="text-sm font-semibold text-slate-200 mb-2 flex items-center gap-2">
-                        <i class="fa-solid fa-toolbox text-cyan-400"></i> Alat & Peralatan Diperlukan:
-                    </h4>
-                    <p id="modalTools" class="text-sm text-slate-400">Kabel UTP, Connector RJ-45, Crimping Tool, Tester.</p>
-                </div>
-
-                <!-- Langkah-Langkah -->
-                <div>
-                    <h4 class="text-base font-bold text-white mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-[#00d2ff] fa-list-check text-blue-400"></i> Langkah-Langkah Pengerjaan Praktikum:
-                    </h4>
-                    <div id="modalSteps" class="space-y-4">
-                        <!-- Iterasi langkah praktikum dimasukkan via JS -->
-                    </div>
-                </div>
-
-                <!-- Note / Tips -->
-                <div class="bg-blue-950/30 border border-blue-500/20 p-4 rounded-xl flex items-start gap-3">
-                    <i class="fa-solid fa-lightbulb text-amber-400 text-lg mt-0.5"></i>
-                    <p id="modalTips" class="text-xs text-blue-200 leading-relaxed">Pastikan urutan kabel benar sesuai standar T568B sebelum melakukan pemotongan dan crimping.</p>
-                </div>
-            </div>
-
-            <!-- Modal Footer (Tombol Selesai & Kirim Feedback) -->
-            <div class="bg-slate-950 p-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <span class="text-xs text-slate-400">Selesai membaca praktikum ini?</span>
-                <div class="flex items-center gap-3 w-full sm:w-auto">
-                    <button onclick="closePracticeModal()" class="w-1/2 sm:w-auto px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-sm font-medium transition-all">
-                        Tutup Modul
-                    </button>
-                    <button onclick="finishModuleAndAskFeedback()" class="w-1/2 sm:w-auto px-5 py-2 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white rounded-lg text-sm font-bold shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-check-circle"></i> Selesai & Beri Feedback
-                    </button>
-                </div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL 2: Form Masukan & Keluhan Siswa (Supabase Integrated) -->
-    <div id="feedbackModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden transform transition-all">
-            <!-- Header -->
-            <div class="bg-gradient-to-r from-blue-900/50 via-slate-900 to-slate-900 p-5 border-b border-slate-800 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                        <i class="fa-solid fa-comment-dots text-lg"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-bold text-white">Formulir Keluhan & Masukan</h3>
-                        <p class="text-xs text-slate-400">Sampaikan kendala praktikum atau masukan siswa</p>
-                    </div>
-                </div>
-                <button onclick="closeFeedbackModal()" class="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-800">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
+    <!-- MODAL 2: Form Pertanyaan Keluhan & Masukan (Muncul setelah selesai membaca) -->
+    <div id="modal-feedback" class="fixed inset-0 bg-slate-900/70 hidden items-center justify-center z-50 p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="bg-emerald-600 text-white px-6 py-4">
+                <h4 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-comment-dots"></i> Evaluasi & Masukan Siswa
+                </h4>
             </div>
-
-            <!-- Form -->
-            <form id="feedbackForm" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4">
+            
+            <form id="form-feedback" onsubmit="kirimFeedback(event)" class="p-6 space-y-4">
+                <p class="text-slate-700 font-medium">
+                    Kamu baru saja mempelajari materi: <span id="feedback-materi-nama" class="text-blue-700 font-bold"></span>.
+                </p>
+                
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Nama Lengkap Siswa *</label>
-                    <input type="text" id="fbNama" required placeholder="Contoh: Ahmad Rizky" 
-                           class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Kelas *</label>
-                        <input type="text" id="fbKelas" required placeholder="Contoh: XI TKJ 1" 
-                               class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Tipe Tanggapan *</label>
-                        <select id="fbTipe" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-cyan-500">
-                            <option value="Keluhan / Kendala Praktikum">Keluhan / Kendala</option>
-                            <option value="Masukan & Saran Modul">Masukan & Saran Modul</option>
-                            <option value="Pertanyaan Materi">Pertanyaan Materi</option>
-                        </select>
-                    </div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Nama Siswa (Opsional)</label>
+                    <input type="text" id="input-nama" placeholder="Contoh: Budi - XI TKJ 1" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Modul / Topik Praktikum</label>
-                    <input type="text" id="fbMateri" readonly 
-                           class="w-full bg-slate-950/60 border border-slate-800 text-cyan-400 font-medium rounded-xl px-4 py-2 text-sm focus:outline-none cursor-not-allowed">
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Apa keluhan kamu atau masukan kamu terkait materi ini? <span class="text-red-500">*</span></label>
+                    <textarea id="input-keluhan" rows="4" required placeholder="Tuliskan bagian yang sulit dipahami, kendala saat praktek, atau saran..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Pesan, Kendala, atau Masukan *</label>
-                    <textarea id="fbPesan" rows="4" required placeholder="Tuliskan kendala saat praktikum (misal: IP konflik, MikroTik tidak terdeteksi, atau saran perbaikan)..." 
-                              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500"></textarea>
-                </div>
-
-                <div id="formAlert" class="hidden p-3 rounded-xl text-xs font-medium"></div>
 
                 <div class="flex items-center justify-end gap-3 pt-2">
-                    <button type="button" onclick="closeFeedbackModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium">
-                        Batal
+                    <button type="button" onclick="tutupFeedback()" class="text-slate-500 hover:text-slate-700 text-sm font-medium px-3 py-2">
+                        Lewati
                     </button>
-                    <button type="submit" id="btnSubmit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-sm font-bold shadow-lg shadow-cyan-500/20 flex items-center gap-2"
-                        <i class+"fa-solid fa-paper-plane"></i> kirim ke supabase
+                    <button type="submit" id="btn-kirim" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2 rounded-lg text-sm transition shadow">
+                        Kirim ke Guru / Server
                     </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translite-y-20 opacity-0 transition-300 bg-slate-900 border-emerald-500/50 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
-        <i class="fa-solid fa-circle-check text-slate-emerald-400 text-xl"></i>
-        <div>
-            <h5 class="text-sm font-bold text-slate-100" id="toastTitle">Berhasil</h5>
-            <p class="text-xs text-slate-400" id"toastMessage">Tanggapan Anda Telah Tersimpan.</p>
-        </div>
-    </div>
-        </div>
-<-- JavaScript Data & Logic -->
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-6 mt-12 text-sm">
+        <p>&copy; 2026 Teknik Jaringan Komputer. Dibuat untuk Pembelajaran Praktikum Siswa TKJ.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC & SUPABASE INTEGRATION -->
     <script>
-        // ==============================================
-        // 1.SUPABASE CLIENT CONFIGURATION
-        // ==============================================
-        const SUPABASE_URL ="https://zizdwfyfngjnciuvtbjx.supabase.co";
-        const SUPABASE_ANON_KEY ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InppemR3ZnlmbmdqbmNpdXZ0Ymp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDQxNDYsImV4cCI6MjExMTc4MDE0Nn0.s650YpzCaz2qMOiPZ4BXMfPiJuxn78elv4pGIuFsku8";
+        // ==========================================
+        // 1. KONFIGURASI SUPABASE (GANTI DENGAN PUNYA ANDA)
+        // ==========================================
+        const SUPABASE_URL = 'https://zizdwfyfngjnciuvtbjx.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InppemR3ZnlmbmdqbmNpdXZ0Ymp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDQxNDYsImV4cCI6MjExMTc4MDE0Nn0.s650YpzCaz2qMOiPZ4BXMfPiJuxn78elv4pGIuFsku8';
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        let supabaseClient = null;
-
-        //inisialisasi client jika kredensial sudah diganti
-        if (SUPABASE_URL !=="HTTPS://zizdwfyfngjnciuvtbjx.supabase.co" && typeof supabase !== 'undefined') {
-            try {
-                supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-                document.getElementById('supabase-status-bar').style.display = 'none';
-            } catch (err) {
-                console.warn("supabase init fail:,err);
-                    
-                            }
-        }
-        // ==============================================
-        // 2.DATA PRAKTIKUM TKJ (21 MODUL LENGKAP)
-        // ==============================================
-        const programData = [
+        // ==========================================
+        // 2. DATA 21 MATERI TKJ & LANGKAH PRAKTEKNYA
+        // ==========================================
+        const daftarMateri = [
             {
-                id: 1,
-                title: "Menghubungkan dua komputer menggunakan kabel LAN",
-                category: "lan",
-                categoryLabel: "Kabel & Fisik LAN",
-                icon: "fa-ethernet",
-                shortDesc: Praktek pembuatan kabel UTP Straiht/Cross-over dan pengujian koneksi langsung antar dua PC.",
-                tools: "Kabel UTP cat5e/6, Connector RJ-45, crimping tool,LAN Tester, 2 komputer/laptop."
-                steps: [
-                    "Kupas ujung kabel UTP sepanjang 2 cm menggunakan tang crimping.",
-                    "Urutkan warna kabel sesuai standar T568B (Putih-Oranye, Oranye, Putih-Hijau,biru, putih biru, Hijau, Putih-cokelat, cokelat).",
-                    "Ratakan dan potong rapi ujung kawat kabel UTP.",
-                    "Masukkan kawat ke dalam pin konektor RJ-45 hingga menyentuh bagian paling depan.",
-                    "Pres/crimp konektor RJ-45 menggunakan Crimping Tool hingga terdengar bunyi klick.",
-                    "Uji kedua ujung kabel menggunakan LAN Tester (lampu 1-8 menyala berurutan).",
-                    "Colokkan kabel ke port Ethernet PC A dan PC В."
-                    ]
-                    tips: "Untuk pc ke Pc modern (Auto-MDIX), Urutan Straight atau Cross dapat bekerja otomatis, namun standar penataan urutan warna kabel tetap wajib."
-        },
-        {
-            [
-    {
-        id: 2,
-        title: "Membuat jaringan LAN",
-        category: "lan",
-        categoryLabel: "Jaringan Lokal",
-        icon: "fa-network-wired",
-        shortDesc: "Menghubungkan beberapa perangkat Komputer dalam satu area lokal menggunakan Switch/Hub.",
-        tools: "Kabel UTP Straight (Secukupnya), Switch 8-Port, PC Client (3-5 unit), Sumber Listrik.",
-        steps: [
-            "Hubungkan Switch ke sumber daya listrik dan nyalakan.",
-            "Hubungkan setiap PC ke port Switch menggunakan kabel UTP Straight.",
-            "Pastikan indikator LED pada port Switch menyala hijau/berkedip menandakan Link Active.",
-            "Atur alamat IP tiap PC dalam subnet yang sama (misal 192.168.1.X /24).",
-            "Uji komunikasi antar komputer menggunakan perintah Ping di Command Prompt."
-        ],
-        tips: "Pastikan Workgroup pada setiap PC Windows disamakan (default: WORKGROUP) untuk mempermudah deteksi antar PC."
-    },
-    {
-        id: 3,
-        title: "Mengatur IP Address komputer",
-        category: "lan",
-        categoryLabel: "Konfigurasi OS",
-        icon: "fa-sliders",
-        shortDesc: "Langkah-langkah menetapkan IP Statis (IPv4) pada Sistem Operasi Windows.",
-        tools: "PC / Laptop dengan OS Windows 10/11.",
-        steps: [
-            "Tekan tombol Win + R, ketik 'ncpa.cpl' dan tekan Enter untuk membuka Network Connections.",
-            "Klik kanan pada adapter 'Ethernet' atau 'Wi-Fi' lalu pilih 'Properties'.",
-            "Pilih 'Internet Protocol Version 4 (TCP/IPv4)' lalu klik tombol 'Properties'.",
-            "Pilih opsi 'Use the following IP address'.",
-            "Isikan IP Address (contoh: 192.168.1.10), Subnet Mask (255.255.255.0), dan Gateway (192.168.1.1).",
-            "Klik OK lalu Close untuk menyimpan pengaturan."
-        ],
-        tips: "Jangan menggunakan IP yang sama pada dua komputer berbeda dalam satu jaringan agar tidak terjadi IP Address Conflict."
-    },
-    {
-        id: 4,
-        title: "Menghitung subnetting IPv4",
-        category: "lan",
-        categoryLabel: "Teori & Kalkulasi",
-        icon: "fa-calculator",
-        shortDesc: "Metode penghitungan Subnet Mask, Network ID, Broadcast ID, dan Host Range IPv4.",
-        tools: "Kertas, Pulpen / Kalkulator Subnetting.",
-        steps: [
-            "Tentukan Prefiks CIDR yang dibutuhkan (contoh: /26).",
-            "Hitung Subnet Mask: /26 berarti 26 bit bernilai 1 -> 255.255.255.192.",
-            "Hitung jumlah Subnet: 2^x (x = bit 1 pada oktet terakhir = 2) -> 2^2 = 4 Subnet.",
-            "Hitung jumlah Host per Subnet: 2^y - 2 (y = bit 0 = 6) -> 2^6 - 2 = 62 Host valid.",
-            "Hitung Blok Subnet: 256 - 192 = 64. Kelipatan: 0, 64, 128, 192.",
-            "Tentukan range IP Host valid untuk Subnet pertama: 192.168.1.1 hingga 192.168.1.62."
-        ],
-        tips: "IP pertama adalah Network ID dan IP terakhir adalah Broadcast ID, keduanya tidak boleh dipasang pada perangkat Client."
-    },
-    {
-        id: 5,
-        title: "Membuat topologi jaringan menggunakan Cisco Packet Tracer",
-        category: "cisco",
-        categoryLabel: "Simulasi Jaringan",
-        icon: "fa-diagram-project",
-        shortDesc: "Simulasi perancangan topologi Star / Tree interaktif dengan Cisco Packet Tracer.",
-        tools: "Software Cisco Packet Tracer terinstall di PC.",
-        steps: [
-            "Buka aplikasi Cisco Packet Tracer.",
-            "Pilih perangkat 'End Devices' lalu drag 4 unit PC ke workspace.",
-            "Pilih perangkat 'Network Devices' -> 'Switches' (tipe 2960) drag ke tengah workspace.",
-            "Gunakan kabel 'Copper Straight-Through' untuk menghubungkan masing-masing PC ke port FastEthernet Switch.",
-            "Klik tiap PC -> Tab Desktop -> IP Configuration -> Masukkan IP 192.168.10.x.",
-            "Gunakan ikon Amplop (Simple PDU) untuk menguji pengiriman paket antar PC."
-        ],
-        tips: "Jika indikator lampu kabel berwarna hijau, artinya jalur koneksi antar perangkat siap digunakan."
-    },
-    {
-        id: 6,
-        title: "Menghubungkan beberapa komputer dalam satu jaringan",
-        category: "lan",
-        categoryLabel: "Jaringan Skala Menengah",
-        icon: "fa-desktop",
-        shortDesc: "Interkoneksi antar segmen menggunakan Switch unmanaged/managed.",
-        tools: "Switch 16/24 Port, PC Client, Kabel UTP Patch Straight.",
-        steps: [
-            "Susun tata letak PC dalam meja praktikum lab.",
-            "Tarik kabel LAN dari setiap PC menuju Switch pusat.",
-            "Nyalakan semua PC dan pastikan adaptor LAN di-set Auto (DHCP) atau IP Statis berurutan.",
-            "Lakukan verifikasi konektivitas jaringan secara simultan."
-        ],
-        tips: "Labeli ujung kabel LAN dengan angka PC untuk memudahkan troubleshooting saat ada kendala port mati."
-    },
-    {
-        [
-    {
-        id: 7,
-        title: "Membuat jaringan client-server",
-        category: "cisco",
-        categoryLabel: "Layanan Server",
-        icon: "fa-server",
-        shortDesc: "Konfigurasi server terpusat (Web/DHCP/DNS) yang memberikan layanan ke PC client.",
-        tools: "Cisco Packet Tracer / PC Server Windows Server / Linux.",
-        steps: [
-            "Tambahkan 1 Server dan 3 PC Client pada simulasi/fisik.",
-            "Atur IP Statis pada Server (contoh: 192.168.1.254/24).",
-            "Aktifkan Service HTTP / WEB Server dan edit file index.html.",
-            "Aktifkan Service DNS Server, petakan domain 'labtkj.com' ke IP Server 192.168.1.254.",
-            "Pada PC Client, ubah DNS Server menjadi 192.168.1.254.",
-            "Buka Web Browser di Client, akses 'labtkj.com'."
-        ],
-        tips: "Server membutuhkan alamat IP Statis agar client selalu dapat mengakses layanan tanpa perubahan alamat IP."
-    },
-    {
-        id: 8,
-        title: "Melakukan sharing file antar-komputer",
-        category: "lan",
-        categoryLabel: "Sharing Resource",
-        icon: "fa-folder-open",
-        shortDesc: "Membuka akses folder lokal di Windows agar bisa diakses PC lain dalam jaringan.",
-        tools: "2 Komputer terhubung LAN.",
-        steps: [
-            "Buka Advanced Sharing Settings di Control Panel, aktifkan 'Turn on network discovery' dan 'Turn on file sharing'.",
-            "Buat folder baru di Drive D: dengan nama 'Data_TKJ'.",
-            "Klik kanan folder -> Properties -> Tab 'Sharing' -> Klik 'Advanced Sharing'.",
-            "Centang 'Share this folder', klik tombol 'Permissions' dan beri centang 'Full Control' / 'Read'.",
-            "Di PC Client, tekan Win + R, ketik `\\\\192.168.1.X` (IP PC Server) lalu Enter.",
-            "Folder yang di-share akan muncul dan siap diakses."
-        ],
-        tips: "Matikan Password Protected Sharing di Control Panel jika ingin berbagi file tanpa autentikasi kredensial login Windows."
-    },
-    {
-        id: 9,
-        title: "Melakukan sharing printer",
-        category: "lan",
-        categoryLabel: "Sharing Resource",
-        icon: "fa-print",
-        shortDesc: "Membagi printer yang terpasang pada satu PC agar bisa mencetak dokumen dari PC lain.",
-        tools: "Printer USB, PC Host Printer, PC Client, Kabel LAN.",
-        steps: [
-            "Hubungkan Printer ke PC Host via kabel USB dan install driver printer.",
-            "Buka Control Panel -> Devices and Printers di PC Host.",
-            "Klik kanan printer yang aktif -> Printer Properties -> Tab 'Sharing'.",
-            "Centang 'Share this printer' dan beri nama Share Name (misal: Printer_Lab).",
-            "Di PC Client, buka `\\\\IP_PC_Host` via Run (Win+R).",
-            "Klik kanan ikon Printer yang muncul lalu pilih 'Connect' / Install Driver."
-        ],
-        tips: "Pastikan PC Host yang terhubung langsung ke printer berada dalam keadaan menyala saat PC Client hendak mencetak."
-    },
-    {
-        [
-    {
-        id: 10,
-        title: "Menguji koneksi menggunakan perintah Ping",
-        category: "lan",
-        categoryLabel: "Troubleshooting Dasar",
-        icon: "fa-terminal",
-        shortDesc: "Menggunakan utility Command Line Interface (CLI) ping untuk memeriksa latency dan packet loss.",
-        tools: "PC Windows/Linux terhubung jaringan.",
-        steps: [
-            "Buka Command Prompt (ketik 'cmd' di pencarian Windows).",
-            "Ketik perintah `ping 192.168.1.1` lalu tekan Enter.",
-            "Amati respons balasan:",
-            "- 'Reply from... bytes=32 time=1ms TTL=64' -> Koneksi Bagus.",
-            "- 'Request timed out (RTO)' -> Kabel terputus / Firewall aktif / IP tidak ditemukan.",
-            "- 'Destination host unreachable' -> Rute / Gateway tidak ditemukan.",
-            "Ketik `ping -t 192.168.1.1` untuk melakukan ping secara terus menerus (Stop dengan Ctrl+C)."
-        ],
-        tips: "Jika ping gagal padahal fisik kabel terpasang, coba matikan Windows Defender Firewall sementara waktu."
-    },
-    {
-        id: 11,
-        title: "Mengidentifikasi masalah koneksi jaringan",
-        category: "lan",
-        categoryLabel: "Troubleshooting",
-        icon: "fa-user-gear",
-        shortDesc: "SOP menganalisis kerusakan jaringan dari Layer 1 Fisik hingga Layer 3 Network.",
-        tools: "LAN Tester, Command Prompt (ipconfig, ping, tracert).",
-        steps: [
-            "Cek Layer Fisik (Layer 1): Apakah lampu LAN card di PC dan LED Port Switch menyala?",
-            "Cek IP Configuration (Layer 3): Ketik `ipconfig /all` di CMD. Pastikan IP dan Subnet Mask sudah sesuai.",
-            "Cek Loopback: Ketik `ping 127.0.0.1`. Jika RTO, ada masalah pada TCP/IP stack OS.",
-            "Cek Gateway: Ketik `ping [IP_Gateway]`. Jika gagal, periksa switch atau router lokal.",
-            "Gunakan `tracert 8.8.8.8` untuk melacak di hop mana koneksi internet terputus."
-        ],
-        tips: "Selalu mulai diagnosa masalah dari fisik kabel sebelum merubah konfigurasi software/IP."
-    },
-    {
-        id: 12,
-        title: "Membuat jaringan sederhana untuk laboratorium komputer",
-        category: "cisco",
-        categoryLabel: "Projek Topologi Lab",
-        icon: "fa-building-columns",
-        shortDesc: "Desain dan implementasi jaringan Lab Sekolah dengan 20 PC Client dan 1 Router Gateway.",
-        tools: "Cisco Packet Tracer / Hardware Lab (Switch 24p, Router MikroTik, 20 PC).",
-        steps: [
-            "Rancang Topologi Star menggunakan 1 Router MikroTik & 1 Switch 24-Port.",
-            "Tentukan alokasi IP Lab: Network 192.168.100.0/24.",
-            "Konfigurasi IP Router Port Ether2 sebagai Gateway Lab (192.168.100.1).",
-            "Konfigurasi DHCP Server di Router agar 20 PC mendapatkan IP otomatis dari range .2 s/d .25.",
-            "Uji tes koneksi menyeluruh antar seluruh Client di Lab."
-        ],
-        tips: "Gunakan pengikatan IP berdasarkan MAC Address (DHCP Static Lease) agar PC Lab selalu memiliki IP tetap."
-    },
-    {
-        id: 13,
-        title: "Konfigurasi dasar MikroTik",
-        category: "mikrotik",
-        categoryLabel: "Routerboard",
-        icon: "fa-microchip",
-        shortDesc: "Langkah awal menyetel MikroTik RouterBoard baru menggunakan software Winbox.",
-        tools: "Routerboard MikroTik (hEX / RB951), Software Winbox, Kabel LAN.",
-        steps: [
-            "Hubungkan Ether2 MikroTik ke LAN PC, dan Ether1 ke sumber Internet/ISP.",
-            "Buka Winbox, klik tab 'Neighbors', pilih MAC Address MikroTik lalu klik 'Connect' (User: admin, Pass: kosong).",
-            "Reset konfigurasi awal agar bersih via menu: System -> Reset Configuration (centang No Default Configuration).",
-            "Beri nama Router via menu: System -> Identity (misal: 'Router-TKJ-Lab').",
-            "Atur keamanan akun login via menu: System -> Users."
-        ],
-        tips: "Selalu hubungkan Winbox via MAC Address jika IP MikroTik belum dikonfigurasi."
-    },
-    {
-        id: 14,
-        title: "Mengatur IP Address MikroTik",
-        category: "mikrotik",
-        categoryLabel: "Routerboard",
-        icon: "fa-network-wired",
-        shortDesc: "Menambahkan IP Address pada interface ethernet MikroTik via Winbox.",
-        tools: "MikroTik RB, Software Winbox.",
-        steps: [
-            "Buka Winbox, klik menu 'IP' -> 'Addresses'.",
-            "Klik tombol Tambah (+ berwarna hijau).",
-            "Pada kolom Address masukkan: `192.168.20.1/24`.",
-            "Pada pilihan Interface pilih: `ether2` (Interface yang menuju LAN Client).",
-            "Klik Apply lalu OK.",
-            "Ulangi untuk interface ether1 sesuai alokasi IP ISP jika menggunakan statis."
-        ],
-        tips: "Pastikan mencantumkan CIDR (seperti /24) di belakang alamat IP agar Subnet Mask otomatis terbentuk."
-    },
-    {
-        id: 15,
-        title: "Mengatur DHCP Client",
-        category: "mikrotik",
-        categoryLabel: "Routerboard",
-        icon: "fa-download",
-        shortDesc: "Mengonfigurasi interface MikroTik agar menerima IP & Internet otomatis dari Modem ISP.",
-        tools: "MikroTik RB terhubung ISP di Ether1, Winbox.",
-        steps: [
-            "Buka Winbox -> Klik menu 'IP' -> 'DHCP Client'.",
-            "Klik tombol Tambah (+).",
-            "Pilih Interface: `ether1`.",
-            "Centang 'Use Peer DNS' dan 'Use Peer NTP'.",
-            "Set 'Add Default Route' = `yes` (agar default route ke internet otomatis terbuat).",
-            "Klik Apply -> OK. Pastikan status berubah menjadi 'bound' dan IP terisi otomatis."
-        ],
-        tips: "Uji ping dari terminal MikroTik (New Terminal -> `ping 8.8.8.8`) untuk memastikan router sudah terkoneksi ke internet."
-    },
-    {
-        [
-    {
-        id: 16,
-        title: "Mengatur DHCP Server",
-        category: "mikrotik",
-        categoryLabel: "Routerboard Services",
-        icon: "fa-upload",
-        shortDesc: "Membuat alokasi pendistribusian IP Address otomatis bagi komputer Client di LAN.",
-        tools: "MikroTik RB, Winbox.",
-        steps: [
-            "Buka Winbox -> Klik menu 'IP' -> 'DHCP Server'.",
-            "Klik tombol 'DHCP Setup'.",
-            "Pilih DHCP Server Interface: `ether2` -> Klik Next.",
-            "DHCP Address Space: `192.168.20.0/24` -> Klik Next.",
-            "Gateway for DHCP Network: `192.168.20.1` -> Klik Next.",
-            "Addresses to Give Out: `192.168.20.2-192.168.20.100` -> Klik Next.",
-            "DNS Servers: `8.8.8.8, 8.8.4.4` -> Klik Next.",
-            "Lease Time: `08:00:00` -> Klik Next hingga Setup Completed Successfully."
-        ],
-        tips: "Pastikan PC Client diatur ke mode 'Obtain an IP address automatically'."
-    },
-    {
-        id: 17,
-        title: "Membuat jaringan Hotspot",
-        category: "mikrotik",
-        categoryLabel: "Hotspot & Wireless",
-        icon: "fa-wifi",
-        shortDesc: "Menyiapkan gerbang otentikasi Wi-Fi / LAN Hotspot di MikroTik.",
-        tools: "MikroTik RB (Built-in WiFi / connected to Access Point), Winbox.",
-        steps: [
-            "Buka Winbox -> Klik menu 'IP' -> 'Hotspot'.",
-            "Pada tab Servers, klik tombol 'Hotspot Setup'.",
-            "Pilih Hotspot Interface: `wlan1` atau `ether3` -> Klik Next.",
-            "Set Local Address: `10.10.10.1/24` (Masquerade Network centang) -> Next.",
-            "Address Pool: `10.10.10.2-10.10.10.254` -> Next.",
-            "Select Certificate: `none` -> Next.",
-            "IP Address of SMTP Server: `0.0.0.0` -> Next.",
-            "DNS Servers: `8.8.8.8` -> Next.",
-            "DNS Name: `hotspot.tkj.sch.id` -> Next.",
-            "Buat User Admin awal (User: admin, Pass: admin) -> Click Next (Finished)."
-        ],
-        tips: "DNS Name digunakan oleh user sebagai URL alternatif untuk membuka halaman login."
-    },
-    {
-        id: 18,
-        title: "Membuat username dan password Hotspot",
-        category: "mikrotik",
-        categoryLabel: "Hotspot & Wireless",
-        icon: "fa-user-lock",
-        shortDesc: "Manajemen pembuatan akun pengguna Hotspot (Voucher/Siswa/Guru).",
-        tools: "MikroTik RB, Winbox / User Manager.",
-        steps: [
-            "Buka Winbox -> IP -> Hotspot -> Tab 'Users'.",
-            "Klik tombol Tambah (+).",
-            "Pilih Server: `all` atau `hotspot1`.",
-            "Isi kolom Name: `siswa1`.",
-            "Isi kolom Password: `tkj123`.",
-            "Pilih Profile: `default` (atau Profile kecepatan yang sudah ditentukan).",
-            "Klik Apply -> OK.",
-            "Uji login dari smartphone/laptop client dengan menghubungkan ke Wi-Fi dan mengisi username tersebut."
-        ],
-        tips: "Gunakan Fitur User Profile untuk membatasi durasi aktif voucher atau batasan perangkat (Shared Users)."
-    },
-    {
-        id: 19,
-        title: "Membuat halaman login Hotspot",
-        category: "mikrotik",
-        categoryLabel: "Web Design & Hotspot",
-        icon: "fa-right-to-bracket",
-        shortDesc: "Mengganti dan mengustomisasi template HTML Captive Portal Login Hotspot MikroTik.",
-        tools: "File HTML Template Hotspot, Application Winbox / FTP Software.",
-        steps: [
-            "Buka Winbox -> Klik menu 'Files'.",
-            "Cari folder tempat file hotspot berada (default folder: `flash/hotspot` atau `hotspot`).",
-            "Download file `login.html` ke komputer lokal.",
-            "Edit `login.html` menggunakan Code Editor (masukkan Logo TKJ dan Teks Selamat Datang).",
-            "Drag & Drop kembali file HTML yang di-custom ke dalam folder Files MikroTik via Winbox.",
-            "Buka browser di Client dan hubungkan ke Wi-Fi untuk melihat tampilan login baru."
-        ],
-        tips: "Pastikan variabel form HTML seperti `$(link-login-only)` dan input `username` / `password` tidak terhapus."
-    },
-    {
-        id: 20,
-        title: "Mengatur manajemen bandwidth",
-        category: "mikrotik",
-        categoryLabel: "Traffic Control",
-        icon: "fa-gauge-high",
-        shortDesc: "Membatasi kecepatan Download dan Upload setiap pengguna memakai Simple Queue.",
-        tools: "MikroTik RB, Winbox.",
-        steps: [
-            "Buka Winbox -> Klik menu 'Queues' -> Tab 'Simple Queues'.",
-            "Klik tombol Tambah (+).",
-            "Kolom Name: `Limit-Lab-Komputer`.",
-            "Kolom Target: `192.168.20.0/24` (atau IP spesifik client).",
-            "Target Upload Max Limit: set ke `2M` (2 Mbps).",
-            "Target Download Max Limit: set ke `5M` (5 Mbps).",
-            "Klik Apply -> OK.",
-            "Uji pembatasan kecepatan menggunakan website Speedtest di PC Client."
-        ],
-        tips: "Simple Queue dibaca secara berurutan dari atas ke bawah (Top-to-Bottom processing)."
-    },
-    {
-        id: 21,
-        title: "Membagi bandwidth menggunakan metode PCQ",
-        category: "mikrotik",
-        categoryLabel: "Traffic Control Advanced",
-        icon: "fa-chart-pie",
-        shortDesc: "Penerapan Per Connection Queue (PCQ) agar alokasi bandwidth terbagi adil secara otomatis.",
-        tools: "MikroTik RB, Winbox.",
-        steps: [
-            "Buka Winbox -> Queues -> Tab 'Queue Types'.",
-            "Buat Queue Type baru untuk Download: Name: `PCQ-Download`, Kind: `pcq`, Rate: `0`, Classifier: Centang `Dst. Address`.",
-            "Buat Queue Type baru untuk Upload: Name: `PCQ-Upload`, Kind: `pcq`, Rate: `0`, Classifier: Centang `Src. Address`.",
-            "Pindah ke Tab 'Simple Queues' -> Tambah (+).",
-            "Name: `Total-PCQ-Bandwidth`, Target: `192.168.20.0/24`, Max Limit: Upload `10M`, Download `20M`.",
-            "Klik tab 'Advanced' -> Ubah Queue Type: Target Upload = `PCQ-Upload`, Target Download = `PCQ-Download`.",
-            "Klik Apply -> OK."
-        ],
-        tips: "PCQ sangat efektif untuk mencegah satu user menyedot seluruh kuota jaringan (anti-lag saat banyak user)."
-    }
-];
-//status state modul aktif
-let currentActiveModule= null;
-// ==========================================
-        // 3. RENDER CARDS & UI LOGIC
-        // ==========================================
-        function renderCards(data) {
-            const grid = document.getElementById('programGrid');
-            grid.innerHTML = '';
-
-            if (data.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full text-center py-12 text-slate-500">
-                        <i class="fa-solid fa-folder-open text-4xl mb-3"></i>
-                        <p>Tidak ada modul praktikum yang sesuai dengan kata kunci.</p>
-                    </div>
-                `;
-                return;
+                judul: "Menghubungkan dua komputer menggunakan kabel LAN",
+                kategori: "Jaringan Dasar",
+                langkah: [
+                    "Siapkan kabel UTP (Cat5e/Cat6) dan dua buah konektor RJ-45.",
+                    "Susun urutan warna kabel tipe Cross-Over (Ujung A: T568A, Ujung B: T568B) karena menghubungkan dua perangkat sejenis secara langsung.",
+                    "Potong ujung kabel agar rata, masukkan ke konektor RJ-45, lalu kunci menggunakan tang crimping.",
+                    "Uji kabel menggunakan LAN Tester untuk memastikan semua pin (1-8) terhubung dengan benar.",
+                    "Colokkan kedua ujung kabel ke port LAN (NIC) masing-masing komputer.",
+                    "Atur IP Address statis satu kelas di kedua komputer (misal: PC 1 = 192.168.1.1, PC 2 = 192.168.1.2) dan uji dengan Ping."
+                ]
+            },
+            {
+                judul: "Membuat jaringan LAN",
+                kategori: "Jaringan Dasar",
+                langkah: [
+                    "Siapkan perangkat utama: Switch, kabel UTP tipe Straight-Through, dan beberapa unit komputer.",
+                    "Pasang konektor RJ-45 pada kabel UTP dengan susunan warna Straight (T568B di kedua ujung).",
+                    "Hubungkan setiap komputer ke port yang tersedia pada Switch menggunakan kabel Straight.",
+                    "Pastikan lampu indikator pada port Switch dan port LAN komputer menyala hijau/berkedip.",
+                    "Konfigurasikan IP Address pada setiap komputer dalam satu segmen jaringan yang sama."
+                ]
+            },
+            {
+                judul: "Mengatur IP Address komputer",
+                kategori: "Jaringan Dasar",
+                langkah: [
+                    "Buka Control Panel > Network and Internet > Network and Sharing Center.",
+                    "Klik 'Change adapter settings' di menu sebelah kiri.",
+                    "Klik kanan pada adapter jaringan (Ethernet/Wi-Fi), lalu pilih 'Properties'.",
+                    "Pilih 'Internet Protocol Version 4 (TCP/IPv4)' dan klik tombol 'Properties'.",
+                    "Pilih opsi 'Use the following IP address', lalu isi IP Address (misal: 192.168.10.2), Subnet Mask (255.255.255.0), dan Default Gateway jika ada.",
+                    "Klik OK untuk menyimpan pengaturan."
+                ]
+            },
+            {
+                judul: "Menghitung subnetting IPv4",
+                kategori: "Konsep Jaringan",
+                langkah: [
+                    "Tentukan alamat IP dan Prefix (CIDR) yang akan dihitung, contoh: 192.168.1.0/26.",
+                    "Hitung Subnet Mask: /26 berarti ada 26 bit bernilai 1 (11111111.11111111.11111111.11000000) = 255.255.255.192.",
+                    "Hitung Jumlah Subnet: 2^x (x = jumlah bit 1 pada oktet terakhir) = 2^2 = 4 subnet.",
+                    "Hitung Jumlah Host per Subnet: 2^y - 2 (y = jumlah bit 0 pada oktet terakhir) = 2^6 - 2 = 62 host valid.",
+                    "Hitung Blok Subnet: 256 - 192 = 64. Jadi blok subnetnya adalah kelipatan 64 (0, 64, 128, 192)."
+                ]
+            },
+            {
+                judul: "Membuat topologi jaringan menggunakan Cisco Packet Tracer",
+                kategori: "Simulasi Jaringan",
+                langkah: [
+                    "Buka aplikasi Cisco Packet Tracer di komputer.",
+                    "Pilih perangkat akhir (End Devices) seperti PC atau Laptop dari panel kiri bawah dan seret ke area kerja.",
+                    "Pilih perangkat jaringan (Network Devices) seperti Switch atau Router dan letakkan di area kerja.",
+                    "Pilih ikon petir (Connections), gunakan kabel Copper Straight-Through untuk menghubungkan PC ke Switch.",
+                    "Klik masing-masing PC > tab Desktop > IP Configuration untuk mengisi IP Address.",
+                    "Gunakan ikon surat tertutup (Add Simple PDU) untuk menguji pengiriman paket data antar PC."
+                ]
+            },
+            {
+                judul: "Menghubungkan beberapa komputer dalam satu jaringan",
+                kategori: "Jaringan Dasar",
+                langkah: [
+                    "Pastikan semua komputer terhubung secara fisik ke Switch pusat menggunakan kabel Straight.",
+                    "Tentukan skema IP Address, misalnya menggunakan kelas C: 192.168.50.0/24.",
+                    "Atur IP PC-1 (192.168.50.1), PC-2 (192.168.50.2), PC-3 (192.168.50.3), dan seterusnya dengan Subnet Mask 255.255.255.0.",
+                    "Matikan sementara Windows Defender Firewall jika memblokir koneksi lokal.",
+                    "Lakukan uji koneksi dari PC-1 ke seluruh PC lainnya melalui Command Prompt."
+                ]
+            },
+            {
+                judul: "Membuat jaringan client-server",
+                kategori: "Administrasi Server",
+                langkah: [
+                    "Siapkan 1 komputer/VM sebagai Server (misal: Windows Server atau Ubuntu Server) dan 1 komputer sebagai Client.",
+                    "Hubungkan keduanya melalui Switch dalam satu jaringan lokal.",
+                    "Atur IP Statis pada Server (contoh: 192.168.100.1) dan pada Client (contoh: 192.168.100.2) dengan DNS mengarah ke IP Server.",
+                    "Instal layanan server seperti Web Server (Apache/IIS) atau File Server.",
+                    "Akses layanan dari komputer Client (misal membuka browser dan mengetikkan http://192.168.100.1)."
+                ]
+            },
+            {
+                judul: "Melakukan sharing file antar-komputer",
+                kategori: "Layanan Jaringan",
+                langkah: [
+                    "Pastikan kedua komputer berada dalam satu jaringan (Workgroup yang sama).",
+                    "Buka Network and Sharing Center > Advanced sharing settings, aktifkan 'Turn on network discovery' dan 'Turn on file and printer sharing'.",
+                    "Matikan 'Password protected sharing' agar akses lebih mudah.",
+                    "Buat folder baru, klik kanan > Properties > tab Sharing > klik tombol 'Share...'.",
+                    "Pilih 'Everyone' dari dropdown, klik Add, ubah Permission Level menjadi Read/Write, lalu klik Share.",
+                    "Akses dari komputer lain dengan menekan Win + R, ketik \\\\[IP_Komputer_Pengirim]."
+                ]
+            },
+            {
+                judul: "Melakukan sharing printer",
+                kategori: "Layanan Jaringan",
+                langkah: [
+                    "Pastikan printer sudah terinstal dan menyala di komputer utama (Server Printer).",
+                    "Buka Control Panel > Devices and Printers.",
+                    "Klik kanan pada ikon printer yang akan dibagikan, pilih 'Printer properties'.",
+                    "Masuk ke tab 'Sharing', centang 'Share this printer', lalu beri nama share yang mudah diingat.",
+                    "Pada komputer Client, tekan Win + R, ketik \\\\[IP_Komputer_Printer], klik kanan pada ikon printer yang muncul dan pilih 'Connect'."
+                ]
+            },
+            {
+                judul: "Menguji koneksi menggunakan perintah Ping",
+                kategori: "Troubleshooting",
+                langkah: [
+                    "Tekan tombol Windows + R pada keyboard, ketik 'cmd', lalu tekan Enter untuk membuka Command Prompt.",
+                    "Ketik perintah: ping [IP_Address_Tujuan] (contoh: ping 192.168.1.1) lalu tekan Enter.",
+                    "Perhatikan hasil balasan (Reply): Jika muncul 'Reply from ... bytes=32 time<1ms TTL=128', koneksi berhasil.",
+                    "Jika muncul 'Request timed out', periksa firewall atau konfigurasi IP.",
+                    "Jika muncul 'Destination host unreachable', periksa kabel LAN atau jalur routing."
+                ]
+            },
+            {
+                judul: "Mengidentifikasi masalah koneksi jaringan",
+                kategori: "Troubleshooting",
+                langkah: [
+                    "Lakukan pengecekan fisik (Layer 1): Pastikan kabel LAN tidak putus, konektor terpasang kencang, dan lampu indikator NIC/Switch menyala.",
+                    "Cek konfigurasi IP (Layer 3): Ketik 'ipconfig /all' di CMD untuk memastikan komputer mendapat IP yang valid (bukan 169.254.x.x).",
+                    "Lakukan Ping ke Loopback (ping 127.0.0.1) untuk memastikan kartu jaringan (NIC) tidak rusak.",
+                    "Lakukan Ping ke Gateway untuk mengecek koneksi ke Router.",
+                    "Lakukan Ping ke DNS publik (ping 8.8.8.8) untuk memastikan akses internet berjalan."
+                ]
+            },
+            {
+                judul: "Membuat jaringan sederhana untuk laboratorium komputer",
+                kategori: "Proyek Terpadu",
+                langkah: [
+                    "Rancang topologi Star: 1 Router utama terhubung ke Switch 24-port, lalu terdistribusi ke PC Guru dan PC Siswa.",
+                    "Siapkan jalur kabel UTP menggunakan ducting/pelindung kabel agar rapi dan aman di ruangan lab.",
+                    "Konfigurasikan IP Address pada Router dan aktifkan layanan DHCP agar semua PC Siswa mendapat IP otomatis.",
+                    "Berikan IP Statis khusus untuk PC Guru dan Printer Lab.",
+                    "Uji konektivitas internet dan file sharing di seluruh unit komputer laboratorium."
+                ]
+            },
+            {
+                judul: "Konfigurasi dasar MikroTik",
+                kategori: "MikroTik RouterOS",
+                langkah: [
+                    "Hubungkan kabel LAN dari komputer ke port Ether2 pada Router MikroTik.",
+                    "Buka aplikasi Winbox, masuk ke tab 'Neighbors', klik MAC Address MikroTik yang muncul, lalu klik 'Connect' (Login default: admin, password kosong).",
+                    "Ubah nama identitas router melalui menu System > Identity (misal: Router-TKJ).",
+                    "Amankan router dengan membuat user baru di System > Users dan menonaktifkan user default 'admin'.",
+                    "Beri nama pada setiap interface (misal: ether1-ISP, ether2-LAN) di menu Interfaces."
+                ]
+            },
+            {
+                judul: "Mengatur IP Address MikroTik",
+                kategori: "MikroTik RouterOS",
+                langkah: [
+                    "Buka Winbox dan login ke Router MikroTik.",
+                    "Pilih menu 'IP' di panel kiri, lalu klik 'Addresses'.",
+                    "Klik tombol tanda tambah (+) berwarna biru untuk menambah IP baru.",
+                    "Masukkan IP Address beserta prefix-nya pada kolom Address (contoh: 192.168.10.1/24).",
+                    "Pilih interface tujuan pada kolom Interface (contoh: ether2-LAN), lalu klik Apply dan OK."
+                ]
+            },
+            {
+                judul: "Mengatur DHCP Client",
+                kategori: "MikroTik RouterOS",
+                langkah: [
+                    "Pastikan port Ether1 MikroTik sudah terhubung ke modem/sumber internet.",
+                    "Di Winbox, buka menu 'IP' > 'DHCP Client'.",
+                    "Klik tombol tambah (+).",
+                    "Pada bagian Interface, pilih 'ether1-ISP'. Pastikan opsi 'Use Peer DNS', 'Use Peer NTP', dan 'Add Default Route = yes' tercentang.",
+                    "Klik Apply dan OK. Tunggu hingga status berubah menjadi 'bound' yang menandakan router sudah mendapat IP dari ISP."
+                ]
+            },
+            {
+                judul: "Mengatur DHCP Server",
+                kategori: "MikroTik RouterOS",
+                langkah: [
+                    "Pastikan interface LAN (misal ether2-LAN) sudah memiliki IP Address statis.",
+                    "Buka menu 'IP' > 'DHCP Server' di Winbox.",
+                    "Klik tombol 'DHCP Setup' (jangan klik tanda + agar konfigurasi otomatis dibuatkan wizard).",
+                    "Pilih DHCP Server Interface: 'ether2-LAN', lalu klik Next terus menerus untuk menyetujui Address Space, Gateway, Address Pool, DNS, dan Lease Time.",
+                    "Klik OK saat muncul pesan 'Setup has completed successfully'."
+                ]
+            },
+            {
+                judul: "Membuat jaringan Hotspot",
+                kategori: "MikroTik Wireless/Hotspot",
+                langkah: [
+                    "Siapkan interface untuk Hotspot (bisa menggunakan interface WLAN/Wi-Fi atau Ether3 untuk Access Point).",
+                    "Berikan IP Address pada interface Hotspot tersebut (misal: 10.10.10.1/24).",
+                    "Buka menu 'IP' > 'Hotspot', masuk ke tab 'Servers', lalu klik tombol 'Hotspot Setup'.",
+                    "Pilih Hotspot Interface, ikuti langkah wizard (Local Address, Address Pool, SSL Certificate pilih 'none', SMTP Server biarkan default, DNS Server isi 8.8.8.8).",
+                    "Masukkan DNS Name untuk halaman login (misal: tkj.sekolah.sch.id) dan buat user admin hotspot pertama."
+                ]
+            },
+            {
+                judul: "Membuat username dan password Hotspot",
+                kategori: "MikroTik Wireless/Hotspot",
+                langkah: [
+                    "Buka menu 'IP' > 'Hotspot' di Winbox.",
+                    "Pindah ke tab 'User Profiles' jika ingin membuat paket limitasi (misal: profil Guru dan profil Siswa).",
+                    "Pindah ke tab 'Users', lalu klik tombol tambah (+).",
+                    "Pilih Server: hotspot1, isi Name (username siswa) dan Password.",
+                    "Pilih Profile yang sesuai, lalu klik Apply dan OK."
+                ]
+            },
+            {
+                judul: "Membuat halaman login Hotspot",
+                kategori: "MikroTik Wireless/Hotspot",
+                langkah: [
+                    "Buka menu 'Files' di Winbox, cari folder bernama 'hotspot'.",
+                    "Tarik (drag & drop) folder 'hotspot' tersebut ke Desktop komputer Anda untuk di-backup dan diedit.",
+                    "Buka file 'login.html' di dalam folder tersebut menggunakan text editor (VS Code / Notepad++).",
+                    "Ubah tampilan HTML/CSS sesuai identitas sekolah atau jurusan TKJ (judul, logo, warna).",
+                    "Hapus folder hotspot lama di Winbox (atau timpa isinya) dengan mengunggah kembali folder 'hotspot' yang sudah dimodifikasi."
+                ]
+            },
+            {
+                judul: "Mengatur manajemen bandwidth",
+                kategori: "Bandwidth Management",
+                langkah: [
+                    "Buka menu 'Queues' di Winbox, pastikan berada di tab 'Simple Queues'.",
+                    "Klik tombol tambah (+) untuk membuat aturan limitasi baru.",
+                    "Isi kolom 'Name' (misal: Limit-Komputer-1).",
+                    "Pada kolom 'Target', masukkan IP Address komputer yang akan dibatasi (misal: 192.168.10.10).",
+                    "Atur batas kecepatan maksimal pada 'Max Limit' untuk Target Upload (misal: 2M) dan Target Download (misal: 5M), lalu klik OK."
+                ]
+            },
+            {
+                judul: "Membagi bandwidth menggunakan metode PCQ",
+                kategori: "Bandwidth Management",
+                langkah: [
+                    "Buka menu 'Queues' > pindah ke tab 'Queue Types'.",
+                    "Klik tambah (+), beri nama 'PCQ-Download', pilih Kind: 'pcq'. Pada Classifier, centang 'Dst. Address' (untuk membagi merata per user download).",
+                    "Buat satu lagi dengan nama 'PCQ-Upload', Kind: 'pcq', dan pada Classifier centang 'Src. Address'.",
+                    "Pindah ke tab 'Simple Queues', klik tambah (+), isi Target dengan jaringan lokal (misal: 192.168.10.0/24) dan tentukan total bandwidth (misal: 20M).",
+                    "Pindah ke tab 'Advanced' di dalam Simple Queue tersebut, ubah Queue Type menjadi 'PCQ-Upload' dan 'PCQ-Download', lalu klik OK."
+                ]
             }
+        ];
 
-            data.forEach(item => {
-                const card = document.createElement('div');
-                card.className = "group bg-slate-900 border border-slate-800 hover:border-blue-500/50 rounded-2xl p-6 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/5 flex flex-col justify-between cursor-pointer";
-                card.onclick = () => openPracticeModal(item.id);
+        // Variabel penyimpan materi yang sedang dibuka siswa
+        let materiAktif = "";
 
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-blue-500/10 text-cyan-400 border border-blue-500/20 uppercase tracking-wide">
-                                ${item.categoryLabel}
-                            </span>
-                            <span class="text-xs text-slate-500 font-mono">Modul #${String(item.id).padStart(2, '0')}</span>
-                        </div>
-                        
-                        <div class="flex items-start gap-3.5 mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-slate-800 group-hover:bg-blue-600/20 group-hover:text-cyan-400 text-slate-400 flex items-center justify-center text-lg transition-colors shrink-0">
-                                <i class="fa-solid ${item.icon}"></i>
-                            </div>
-                            <h3 class="font-bold text-slate-100 group-hover:text-cyan-300 text-base leading-snug transition-colors">
-                                ${item.title}
-                            </h3>
-                        </div>
-
-                        <p class="text-slate-400 text-xs leading-relaxed line-clamp-2 mb-4">
-                            ${item.shortDesc}
-                        </p>
+        // ==========================================
+        // 3. RENDER KARTU MATERI KE HALAMAN UTAMA
+        // ==========================================
+        const gridContainer = document.getElementById('materi-grid');
+        
+        daftarMateri.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = "bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-blue-400 transition flex flex-col justify-between group cursor-pointer";
+            card.onclick = () => bukaPraktek(index);
+            
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-md">${item.kategori}</span>
+                        <span class="text-xs font-bold text-slate-400">#${index + 1}</span>
                     </div>
-
-                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 group-hover:text-slate-200">
-                        <span class="font-medium flex items-center gap-1.5">
-                            <i class="fa-solid fa-book-open text-blue-400"></i> Lihat Langkah Praktikum
-                        </span>
-                        <i class="fa-solid fa-arrow-right text-cyan-400 transform group-hover:translate-x-1 transition-transform"></i>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        // ==========================================
-        // 4. MODAL LOGIC (STEP & FEEDBACK)
-        // ==========================================
-        function openPracticeModal(id) {
-            const item = programData.find(p => p.id === id);
-            if (!item) return;
-
-            currentActiveModule = item;
-
-            document.getElementById('modalTitle').textContent = item.title;
-            document.getElementById('modalCategoryTag').textContent = item.categoryLabel;
-            document.getElementById('modalTools').textContent = item.tools;
-            document.getElementById('modalTips').textContent = item.tips;
-
-            // Render Steps
-            const stepsContainer = document.getElementById('modalSteps');
-            stepsContainer.innerHTML = '';
-            item.steps.forEach((step, idx) => {
-                const stepEl = document.createElement('div');
-                stepEl.className = "flex items-start gap-3 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/60 text-xs sm:text-sm";
-                stepEl.innerHTML = `
-                    <span class="w-6 h-6 rounded-full bg-blue-600/20 text-cyan-400 border border-blue-500/30 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                        ${idx + 1}
-                    </span>
-                    <span class="text-slate-300 leading-relaxed">${step}</span>
-                `;
-                stepsContainer.appendChild(stepEl);
-            });
-
-            document.getElementById('practiceModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closePracticeModal() {
-            document.getElementById('practiceModal').classList.add('hidden');
-            document.body.style.overflow = 'auto';
-        }
-
-        function finishModuleAndAskFeedback() {
-            closePracticeModal();
-            const moduleTitle = currentActiveModule ? currentActiveModule.title : "Umum / Praktikum";
-            openFeedbackModal(moduleTitle);
-        }
-
-        function openFeedbackModal(materiName = "Umum / General") {
-            document.getElementById('fbMateri').value = materiName;
-            document.getElementById('feedbackModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeFeedbackModal() {
-            document.getElementById('feedbackModal').classList.add('hidden');
-            document.body.style.overflow = 'auto';
-            document.getElementById('feedbackForm').reset();
-            const alertBox = document.getElementById('formAlert');
-            alertBox.classList.add('hidden');
-        }
-
-        // ==========================================
-        // 5. SUPABASE INSERT / SUBMIT HANDLER
-        // ==========================================
-        async function handleFormSubmit(event) {
-            event.preventDefault();
-            
-            const btn = document.getElementById('btnSubmit');
-            const alertBox = document.getElementById('formAlert');
-            
-            const nama = document.getElementById('fbNama').value.trim();
-            const kelas = document.getElementById('fbKelas').value.trim();
-            const tipe = document.getElementById('fbTipe').value;
-            const materi = document.getElementById('fbMateri').value;
-            const pesan = document.getElementById('fbPesan').value.trim();
-
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...`;
-            alertBox.classList.add('hidden');
-
-            const payload = {
-                nama_siswa: nama,
-                kelas: kelas,
-                tipe_feedback: tipe,
-                materi_praktikum: materi,
-                pesan: pesan,
-                created_at: new Date()
-            };
-
-            try {
-                // Jika Supabase terhubung
-                if (supabaseClient) {
-                    const { data, error } = await supabaseClient
-                        .from('feedback_tkj')
-                        .insert([payload]);
-
-                    if (error) throw error;
-                } else {
-                    // Fallback Simulasi jika belum di-set Supabase Key-nya
-                    console.log("Supabase Mock Insert:", payload);
-                    await new Promise(res => setTimeout(res, 800)); // Delay efek loading
-                }
-
-                showToast("Tanggapan Terkirim!", "Terima kasih, masukan/keluhan Anda berhasil tersimpan.");
-                closeFeedbackModal();
-            } catch (error) {
-                console.error("Error submit feedback:", error);
-                alertBox.className = "p-3 rounded-xl text-xs font-medium bg-red-500/10 border border-red-500/20 text-red-400";
-                alertBox.textContent = "Gagal mengirim data: " + (error.message || "Periksa koneksi/Supabase config.");
-                alertBox.classList.remove('hidden');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Kirim ke Supabase`;
-            }
-        }
-
-        // Toast Helper
-        function showToast(title, msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastTitle').textContent = title;
-            document.getElementById('toastMessage').textContent = msg;
-            
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 4000);
-        }
-
-        // Filter Category
-        function filterCategory(cat) {
-            document.querySelectorAll('.category-btn').forEach(btn => {
-                if(btn.dataset.cat === cat) {
-                    btn.className = "category-btn active bg-blue-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all";
-                } else {
-                    btn.className = "category-btn bg-slate-800 text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all";
-                }
-            });
-
-            if (cat === 'all') {
-                renderCards(programData);
-            } else {
-                const filtered = programData.filter(item => item.category === cat);
-                renderCards(filtered);
-            }
-        }
-
-        // Smooth Scroll Helper
-        function scrollToSection(id) {
-            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // Event Search Listener
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            const query = e.target.value.toLowerCase();
-            const filtered = programData.filter(item => 
-                item.title.toLowerCase().includes(query) || 
-                item.shortDesc.toLowerCase().includes(query) ||
-                item.categoryLabel.toLowerCase().includes(query)
-            );
-            renderCards(filtered);
+                    <h4 class="text-base font-bold text-slate-800 group-hover:text-blue-700 transition leading-snug mb-3">
+                        ${item.judul}
+                    </h4>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm text-blue-600 font-medium">
+                    <span>Lihat Langkah Praktek</span>
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </div>
+            `;
+            gridContainer.appendChild(card);
         });
 
-        // Initialize App
-        window.onload = function() {
-            renderCards(programData);
-        };
+        // ==========================================
+        // 4. FUNGSI INTERAKSI MODAL PRAKTEK & FEEDBACK
+        // ==========================================
+        function bukaPraktek(index) {
+            const data = daftarMateri[index];
+            materiAktif = data.judul;
+
+            document.getElementById('modal-judul').innerText = data.judul;
+            const listContainer = document.getElementById('modal-langkah');
+            listContainer.innerHTML = '';
+
+            data.langkah.forEach(step => {
+                const li = document.createElement('li');
+                li.className = "pl-1 leading-relaxed";
+                li.innerText = step;
+                listContainer.appendChild(li);
+            });
+
+            const modal = document.getElementById('modal-praktek');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Dipanggil saat siswa klik "Selesai Membaca & Kembali"
+        function selesaiBaca() {
+            // Tutup modal praktek
+            const modalPraktek = document.getElementById('modal-praktek');
+            modalPraktek.classList.add('hidden');
+            modalPraktek.classList.remove('flex');
+
+            // Munculkan modal pertanyaan keluhan/masukan
+            document.getElementById('feedback-materi-nama').innerText = materiAktif;
+            const modalFeedback = document.getElementById('modal-feedback');
+            modalFeedback.classList.remove('hidden');
+            modalFeedback.classList.add('flex');
+        }
+
+        function tutupFeedback() {
+            const modalFeedback = document.getElementById('modal-feedback');
+            modalFeedback.classList.add('hidden');
+            modalFeedback.classList.remove('flex');
+            document.getElementById('form-feedback').reset();
+        }
+
+        // ==========================================
+        // 5. KIRIM KELUHAN / MASUKAN KE SUPABASE
+        // ==========================================
+        async function kirimFeedback(event) {
+            event.preventDefault();
+            const btnKirim = document.getElementById('btn-kirim');
+            const nama = document.getElementById('input-nama').value.trim() || 'Siswa Anonim';
+            const keluhan = document.getElementById('input-keluhan').value.trim();
+
+            btnKirim.disabled = true;
+            btnKirim.innerText = 'Mengirim...';
+
+            try {
+                const { error } = await supabaseClient
+                    .from('feedback_tkj')
+                    .insert([
+                        { 
+                            materi_terkait: materiAktif, 
+                            nama_siswa: nama, 
+                            keluhan_masukan: keluhan 
+                        }
+                    ]);
+
+                if (error) throw error;
+
+                alert('Terima kasih! Keluhan/masukan kamu berhasil dikirim dan tersimpan di database.');
+                tutupFeedback();
+            } catch (err) {
+                console.error('Error Supabase:', err);
+                alert('Gagal mengirim masukan. Pastikan URL & API Key Supabase sudah dikonfigurasi dengan benar.');
+            } finally {
+                btnKirim.disabled = false;
+                btnKirim.innerText = 'Kirim ke Guru / Server';
+            }
+        }
     </script>
 </body>
 </html>
-        
-
-
-
-    </script>
