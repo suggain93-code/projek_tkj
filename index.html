@@ -17,8 +17,8 @@
     <nav class="bg-blue-900 text-white shadow-md sticky top-0 z-40">
         <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <!-- LOGO SEKOLAH (Sudah diganti dengan file logo-tkj.png) -->
-                <img src="logo-tkj.png" alt="Logo Sekolah" class="h-12 w-12 object-contain bg-white p-1 rounded-lg shadow-sm">
+                <!-- LOGO SEKOLAH (Disesuaikan dengan nama file: LOGO-TKJ) -->
+                <img src="LOGO-TKJ" alt="Logo Sekolah" class="h-12 w-12 object-contain bg-white p-1 rounded-lg shadow-sm">
                 <div>
                     <h1 class="text-xl md:text-2xl font-bold tracking-wide">Teknik Jaringan Komputer</h1>
                     <p class="text-xs text-blue-200">Portal Modul & Praktikum Siswa TKJ</p>
@@ -324,4 +324,180 @@
                     "Pastikan interface LAN (misal ether2-LAN) sudah memiliki IP Address statis.",
                     "Buka menu 'IP' > 'DHCP Server' di Winbox.",
                     "Klik tombol 'DHCP Setup' (jangan klik tanda + agar konfigurasi otomatis dibuatkan wizard).",
-                    "Pilih DHCP Server Interface: 'ether2-LAN', lalu klik Next terus menerus untuk menyetujui Address Space
+                    "Pilih DHCP Server Interface: 'ether2-LAN', lalu klik Next terus menerus untuk menyetujui Address Space, Gateway, Address Pool, DNS, dan Lease Time.",
+                    "Klik OK saat muncul pesan 'Setup has completed successfully'."
+                ]
+            },
+            {
+                judul: "Membuat jaringan Hotspot",
+                kategori: "MikroTik Wireless/Hotspot",
+                langkah: [
+                    "Siapkan interface untuk Hotspot (bisa menggunakan interface WLAN/Wi-Fi atau Ether3 untuk Access Point).",
+                    "Berikan IP Address pada interface Hotspot tersebut (misal: 10.10.10.1/24).",
+                    "Buka menu 'IP' > 'Hotspot', masuk ke tab 'Servers', lalu klik tombol 'Hotspot Setup'.",
+                    "Pilih Hotspot Interface, ikuti langkah wizard (Local Address, Address Pool, SSL Certificate pilih 'none', SMTP Server biarkan default, DNS Server isi 8.8.8.8).",
+                    "Masukkan DNS Name untuk halaman login (misal: tkj.sekolah.sch.id) dan buat user admin hotspot pertama."
+                ]
+            },
+            {
+                judul: "Membuat username dan password Hotspot",
+                kategori: "MikroTik Wireless/Hotspot",
+                langkah: [
+                    "Buka menu 'IP' > 'Hotspot' di Winbox.",
+                    "Pindah ke tab 'User Profiles' jika ingin membuat paket limitasi (misal: profil Guru dan profil Siswa).",
+                    "Pindah ke tab 'Users', lalu klik tombol tambah (+).",
+                    "Pilih Server: hotspot1, isi Name (username siswa) dan Password.",
+                    "Pilih Profile yang sesuai, lalu klik Apply dan OK."
+                ]
+            },
+            {
+                judul: "Membuat halaman login Hotspot",
+                kategori: "MikroTik Wireless/Hotspot",
+                langkah: [
+                    "Buka menu 'Files' di Winbox, cari folder bernama 'hotspot'.",
+                    "Tarik (drag & drop) folder 'hotspot' tersebut ke Desktop komputer Anda untuk di-backup dan diedit.",
+                    "Buka file 'login.html' di dalam folder tersebut menggunakan text editor (VS Code / Notepad++).",
+                    "Ubah tampilan HTML/CSS sesuai identitas sekolah atau jurusan TKJ (judul, logo, warna).",
+                    "Hapus folder hotspot lama di Winbox (atau timpa isinya) dengan mengunggah kembali folder 'hotspot' yang sudah dimodifikasi."
+                ]
+            },
+            {
+                judul: "Mengatur manajemen bandwidth",
+                kategori: "Bandwidth Management",
+                langkah: [
+                    "Buka menu 'Queues' di Winbox, pastikan berada di tab 'Simple Queues'.",
+                    "Klik tombol tambah (+) untuk membuat aturan limitasi baru.",
+                    "Isi kolom 'Name' (misal: Limit-Komputer-1).",
+                    "Pada kolom 'Target', masukkan IP Address komputer yang akan dibatasi (misal: 192.168.10.10).",
+                    "Atur batas kecepatan maksimal pada 'Max Limit' untuk Target Upload (misal: 2M) dan Target Download (misal: 5M), lalu klik OK."
+                ]
+            },
+            {
+                judul: "Membagi bandwidth menggunakan metode PCQ",
+                kategori: "Bandwidth Management",
+                langkah: [
+                    "Buka menu 'Queues' > pindah ke tab 'Queue Types'.",
+                    "Klik tambah (+), beri nama 'PCQ-Download', pilih Kind: 'pcq'. Pada Classifier, centang 'Dst. Address' (untuk membagi merata per user download).",
+                    "Buat satu lagi dengan nama 'PCQ-Upload', Kind: 'pcq', dan pada Classifier centang 'Src. Address'.",
+                    "Pindah ke tab 'Simple Queues', klik tambah (+), isi Target dengan jaringan lokal (misal: 192.168.10.0/24) dan tentukan total bandwidth (misal: 20M).",
+                    "Pindah ke tab 'Advanced' di dalam Simple Queue tersebut, ubah Queue Type menjadi 'PCQ-Upload' dan 'PCQ-Download', lalu klik OK."
+                ]
+            }
+        ];
+
+        // Variabel penyimpan materi yang sedang dibuka siswa
+        let materiAktif = "";
+
+        // ==========================================
+        // 3. RENDER KARTU MATERI KE HALAMAN UTAMA
+        // ==========================================
+        const gridContainer = document.getElementById('materi-grid');
+        
+        daftarMateri.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = "bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-blue-400 transition flex flex-col justify-between group cursor-pointer";
+            card.onclick = () => bukaPraktek(index);
+            
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-md">${item.kategori}</span>
+                        <span class="text-xs font-bold text-slate-400">#${index + 1}</span>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-800 group-hover:text-blue-700 transition leading-snug mb-3">
+                        ${item.judul}
+                    </h4>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm text-blue-600 font-medium">
+                    <span>Lihat Langkah Praktek</span>
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </div>
+            `;
+            gridContainer.appendChild(card);
+        });
+
+        // ==========================================
+        // 4. FUNGSI INTERAKSI MODAL PRAKTEK & FEEDBACK
+        // ==========================================
+        function bukaPraktek(index) {
+            const data = daftarMateri[index];
+            materiAktif = data.judul;
+
+            document.getElementById('modal-judul').innerText = data.judul;
+            const listContainer = document.getElementById('modal-langkah');
+            listContainer.innerHTML = '';
+
+            data.langkah.forEach(step => {
+                const li = document.createElement('li');
+                li.className = "pl-1 leading-relaxed";
+                li.innerText = step;
+                listContainer.appendChild(li);
+            });
+
+            const modal = document.getElementById('modal-praktek');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Dipanggil saat siswa klik "Selesai Membaca & Kembali"
+        function selesaiBaca() {
+            // Tutup modal praktek
+            const modalPraktek = document.getElementById('modal-praktek');
+            modalPraktek.classList.add('hidden');
+            modalPraktek.classList.remove('flex');
+
+            // Munculkan modal pertanyaan keluhan/masukan
+            document.getElementById('feedback-materi-nama').innerText = materiAktif;
+            const modalFeedback = document.getElementById('modal-feedback');
+            modalFeedback.classList.remove('hidden');
+            modalFeedback.classList.add('flex');
+        }
+
+        function tutupFeedback() {
+            const modalFeedback = document.getElementById('modal-feedback');
+            modalFeedback.classList.add('hidden');
+            modalFeedback.classList.remove('flex');
+            document.getElementById('form-feedback').reset();
+        }
+
+        // ==========================================
+        // 5. KIRIM KELUHAN / MASUKAN KE SUPABASE
+        // ==========================================
+        async function kirimFeedback(event) {
+            event.preventDefault();
+            const btnKirim = document.getElementById('btn-kirim');
+            const nama = document.getElementById('input-nama').value.trim();
+            const kelas = document.getElementById('input-kelas').value.trim();
+            const keluhan = document.getElementById('input-keluhan').value.trim();
+
+            btnKirim.disabled = true;
+            btnKirim.innerText = 'Mengirim...';
+
+            try {
+                const { error } = await supabaseClient
+                    .from('feedback_tkj')
+                    .insert([
+                        { 
+                            nama_siswa: nama,
+                            kelas: kelas,
+                            tipe_feedback: 'Keluhan / Masukan',
+                            materi_praktikum: materiAktif, 
+                            pesan: keluhan 
+                        }
+                    ]);
+
+                if (error) throw error;
+
+                alert('Terima kasih! Keluhan/masukan kamu berhasil dikirim dan tersimpan di database.');
+                tutupFeedback();
+            } catch (err) {
+                console.error('Error Supabase:', err);
+                alert('Gagal mengirim masukan: ' + err.message);
+            } finally {
+                btnKirim.disabled = false;
+                btnKirim.innerText = 'Kirim ke Guru / Server';
+            }
+        }
+    </script>
+</body>
+</html>
